@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Belajar Ekonomi — Economy Pocket Learning</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            navy: {
+              800: '#1e293b',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Gaya tambahan untuk keterbacaan materi, rumus, dan transisi halus */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .formula-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+      border-left: 4px solid #059669;
+    }
+    .nav-pill-active {
+      background-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Toast / Modal Notifikasi Pengganti alert() & confirm() -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 animate-fade-in">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+          </svg>
+        </div>
+        <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Konfirmasi</h3>
+      </div>
+      <p id="confirm-message" class="text-sm text-slate-600 leading-relaxed mb-6">Apakah Anda yakin ingin melanjutkan?</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER & BRANDING -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Logo Custom SVG: Economy Pocket Learning & Ruang Belajar Ekonomi -->
+        <button onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="shrink-0">
+            <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-11 h-11 sm:w-12 sm:h-12 drop-shadow-sm transition-transform duration-200 group-hover:scale-105" aria-label="Logo Economy Pocket Learning">
+              <defs>
+                <linearGradient id="pocketGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0f172a"/>
+                  <stop offset="55%" stop-color="#065f46"/>
+                  <stop offset="100%" stop-color="#059669"/>
+                </linearGradient>
+                <linearGradient id="goldAccent" x1="16" y1="14" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fde047"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <!-- Bentuk Saku (Pocket) Modern -->
+              <path d="M10 14C10 9.58172 13.5817 6 18 6H46C50.4183 6 54 9.58172 54 14V38C54 47.9411 44.1503 55.2 32 58C19.8497 55.2 10 47.9411 10 38V14Z" fill="url(#pocketGrad)"/>
+              <!-- Jahitan Saku Atas -->
+              <path d="M14 16H50" stroke="#34d399" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+              <!-- Buku Terbuka di dalam Saku -->
+              <path d="M18 25C22.5 23.5 27.5 24.5 32 27.5C36.5 24.5 41.5 23.5 46 25V41C41.5 39.5 36.5 40.5 32 43.5C27.5 40.5 22.5 39.5 18 41V25Z" fill="#ffffff" fill-opacity="0.95"/>
+              <path d="M32 27.5V43.5" stroke="#065f46" stroke-width="2" stroke-linecap="round"/>
+              <!-- Grafik Pertumbuhan Ekonomi & Koin Emas -->
+              <path d="M21 35L27 30L33 33L43 22" stroke="url(#goldAccent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M37 22H43V28" stroke="url(#goldAccent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="45" cy="14" r="5" fill="url(#goldAccent)" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="45" y="16.5" text-anchor="middle" fill="#0f172a" font-size="6.5" font-weight="800" font-family="Inter, sans-serif">Rp</text>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                Economy Pocket Learning
+              </span>
+            </div>
+            <h1 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight leading-tight mt-0.5">
+              Ruang Belajar Ekonomi
+            </h1>
+          </div>
+        </button>
+
+        <!-- Ringkasan Progress Cepat & Tombol Reset (Desktop & Mobile) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden md:flex items-center gap-2.5 bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl">
+            <div class="text-right">
+              <p class="text-[11px] font-medium text-slate-500">Progress Materi</p>
+              <p id="header-progress-text" class="text-xs font-bold text-slate-900">0 / 22 Topik (0%)</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-xs flex items-center justify-center border border-emerald-200" id="header-progress-badge">
+              0%
+            </div>
+          </div>
+
+          <button onclick="confirmResetProgress()" title="Reset semua progress belajar" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+            </svg>
+            <span class="hidden sm:inline">Reset Progress</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Responsif (Horizontal Scroll rapi di HP, Flex penuh di Tablet/Desktop) -->
+      <nav aria-label="Navigasi Utama" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto custom-scrollbar pb-3 pt-1">
+        <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-btn nav-pill-active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>🏠</span> Beranda & Progress
+        </button>
+        <button data-nav="kelas10" onclick="navigateTo('kelas10')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <span>📘</span> Kelas 10
+        </button>
+        <button data-nav="kelas11" onclick="navigateTo('kelas11')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <span>📗</span> Kelas 11
+        </button>
+        <button data-nav="kelas12" onclick="navigateTo('kelas12')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <span>📙</span> Kelas 12
+        </button>
+        <button data-nav="hots" onclick="navigateTo('hots')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <span>🧠</span> Literasi HOTS
+        </button>
+        <button data-nav="kuis" onclick="navigateTo('kuis')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <span>📝</span> Bank Soal & Evaluasi
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main id="app-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Konten dirender dinamis oleh JavaScript -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-extrabold text-sm">
+          EPL
+        </div>
+        <div>
+          <p class="text-sm font-bold text-white">Ruang Belajar Ekonomi — Economy Pocket Learning</p>
+          <p class="text-xs text-slate-400">Media Belajar Mandiri Ekonomi SMA Kelas 10, 11 & 12 • Tersimpan Otomatis di Perangkat</p>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 text-center sm:text-right">
+        <p>100% Mandiri Tanpa API Eksternal • Siap Publikasi GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * DATA MATERI KOMPREHENSIF KELAS 10, 11, DAN 12
+     * ============================================================================
+     */
+    const MATERIALS_DATA = {
+      kelas10: {
+        title: "Materi Ekonomi Kelas 10",
+        subtitle: "Fondasi Ilmu Ekonomi, Mekanisme Pasar, Lembaga Keuangan & Badan Usaha",
+        badgeColor: "emerald",
+        topics: [
+          {
+            id: "k10_t1",
+            number: "Bab 1",
+            title: "Konsep Dasar Ilmu Ekonomi",
+            summary: "Memahami inti masalah ekonomi (kelangkaan), pilihan rasional, biaya peluang, prinsip, motif, serta pembagian cabang ilmu ekonomi.",
+            sections: [
+              {
+                heading: "1. Pengertian & Kelangkaan (Scarcity)",
+                body: `
+                  <p class="mb-2"><strong>Ilmu Ekonomi</strong> (berasal dari bahasa Yunani <em>oikonomia</em> = aturan rumah tangga) adalah ilmu yang mempelajari perilaku manusia dalam memilih dan menciptakan kemakmuran.</p>
+                  <p class="mb-2">Inti masalah ekonomi adalah <strong>Kelangkaan (Scarcity)</strong>, yaitu kondisi ketidakseimbangan antara <em>kebutuhan manusia yang tidak terbatas</em> dengan <em>alat pemuas kebutuhan (sumber daya) yang terbatas</em>.</p>
+                  <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                    <li><strong>Faktor Penyebab Kelangkaan:</strong> Keterbatasan sumber daya alam, perbedaan letak geografis, pertumbuhan penduduk yang cepat, keterbatasan kemampuan produksi, dan bencana alam.</li>
+                  </ul>
+                `
+              },
+              {
+                heading: "2. Biaya Peluang (Opportunity Cost)",
+                body: `
+                  <p class="mb-2">Karena sumber daya terbatas, manusia harus menentukan <strong>Skala Prioritas</strong>. Setiap pilihan menimbulkan pengorbanan yang disebut <strong>Biaya Peluang (Opportunity Cost)</strong>.</p>
+                  <div class="formula-box p-3.5 rounded-xl my-2 text-sm">
+                    <strong>Definisi Kunci:</strong> Biaya peluang adalah nilai barang atau manfaat terbaik yang dikorbankan karena memilih alternatif tindakan lain (nilai alternatif terbaik yang tidak dipilih).
+                  </div>
+                  <p class="text-sm text-slate-700"><strong>Contoh:</strong> Setelah lulus SMA, Rani ditawari bekerja di toko dengan gaji Rp2.500.000/bulan atau di kantor administrasi dengan gaji Rp3.200.000/bulan. Namun, Rani memilih kuliah. Maka biaya peluang Rani adalah sebesar <strong>Rp3.200.000/bulan</strong> (pilihan terbaik yang dikorbankan, bukan dijumlahkan).</p>
+                `
+              },
+              {
+                heading: "3. Prinsip, Motif, dan Pembagian Ilmu Ekonomi",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                    <li><strong>Prinsip Ekonomi:</strong> Usaha untuk mendapatkan hasil tertentu dengan pengorbanan sekecil mungkin, atau dengan pengorbanan tertentu memperoleh hasil maksimal.</li>
+                    <li><strong>Motif Ekonomi:</strong> Alasan yang mendorong seseorang melakukan tindakan ekonomi (motif memenuhi kebutuhan, mencari laba, memperoleh kekuasaan, maupun motif sosial/menolong sesama).</li>
+                    <li><strong>Pembagian Ilmu Ekonomi:</strong>
+                      <ol class="list-decimal pl-5 mt-1 space-y-1">
+                        <li><em>Ekonomi Deskriptif:</em> Mengumpulkan data fakta fenomena ekonomi apa adanya (contoh: data inflasi BPS).</li>
+                        <li><em>Teori Ekonomi:</em> Terdiri atas <strong>Ekonomi Mikro</strong> (perilaku unit kecil: konsumen, produsen, harga pasar) dan <strong>Ekonomi Makro</strong> (agregat nasional: inflasi, pengangguran, pertumbuhan ekonomi).</li>
+                        <li><em>Ekonomi Terapan:</em> Penerapan teori untuk merumuskan kebijakan praktis (contoh: ekonomi moneter, ekonomi syariah).</li>
+                      </ol>
+                    </li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: "k10_t2",
+            number: "Bab 2",
+            title: "Masalah dan Sistem Ekonomi",
+            summary: "Perbedaan masalah pokok ekonomi klasik dan modern serta perbandingan sistem ekonomi dunia hingga Sistem Ekonomi Pancasila.",
+            sections: [
+              {
+                heading: "1. Masalah Pokok Ekonomi (Klasik vs Modern)",
+                body: `
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-2">
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                      <h4 class="font-bold text-slate-900 mb-1">A. Aliran Klasik</h4>
+                      <ul class="list-disc pl-4 text-sm space-y-1 text-slate-700">
+                        <li><strong>Produksi:</strong> Bagaimana menghasilkan barang/jasa yang dibutuhkan masyarakat.</li>
+                        <li><strong>Distribusi:</strong> Bagaimana menyalurkan barang dari produsen ke konsumen.</li>
+                        <li><strong>Konsumsi:</strong> Apakah barang benar-benar dikonsumsi oleh masyarakat yang tepat.</li>
+                      </ul>
+                    </div>
+                    <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200">
+                      <h4 class="font-bold text-emerald-900 mb-1">B. Aliran Modern (3 Pertanyaan Kunci)</h4>
+                      <ul class="list-disc pl-4 text-sm space-y-1 text-slate-700">
+                        <li><strong>What (Apa):</strong> Jenis dan jumlah barang/jasa apa yang akan diproduksi?</li>
+                        <li><strong>How (Bagaimana):</strong> Teknik/metode produksi apa yang dipakai (padat karya vs padat modal)?</li>
+                        <li><strong>For Whom (Untuk Siapa):</strong> Siapa segmen masyarakat yang menikmati hasil produksi?</li>
+                      </ul>
+                    </div>
+                  </div>
+                `
+              },
+              {
+                heading: "2. Macam-Macam Sistem Ekonomi",
+                body: `
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-sm border-collapse border border-slate-200 rounded-xl overflow-hidden my-2">
+                      <thead class="bg-slate-100 text-slate-800">
+                        <tr>
+                          <th class="border border-slate-200 p-2.5 text-left">Sistem Ekonomi</th>
+                          <th class="border border-slate-200 p-2.5 text-left">Ciri Utama</th>
+                          <th class="border border-slate-200 p-2.5 text-left">Kelebihan / Kelemahan</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-200">
+                        <tr>
+                          <td class="border border-slate-200 p-2.5 font-semibold">Tradisional</td>
+                          <td class="border border-slate-200 p-2.5">Berbasis adat istiadat, teknologi sederhana, barter/subsisten.</td>
+                          <td class="border border-slate-200 p-2.5">Kekeluargaan erat (+) / Produktivitas rendah (-).</td>
+                        </tr>
+                        <tr>
+                          <td class="border border-slate-200 p-2.5 font-semibold">Komando (Terpusat)</td>
+                          <td class="border border-slate-200 p-2.5">Semua sumber daya & rencana produksi dikuasai penuh negara.</td>
+                          <td class="border border-slate-200 p-2.5">Pemerataan terjaga (+) / Mematikan kreativitas individu (-).</td>
+                        </tr>
+                        <tr>
+                          <td class="border border-slate-200 p-2.5 font-semibold">Pasar (Liberal)</td>
+                          <td class="border border-slate-200 p-2.5">Swasta bebas memiliki modal, harga ditentukan mekanisme pasar.</td>
+                          <td class="border border-slate-200 p-2.5">Inovasi & efisiensi tinggi (+) / Kesenjangan kaya-miskin & monopoli (-).</td>
+                        </tr>
+                        <tr>
+                          <td class="border border-slate-200 p-2.5 font-semibold">Campuran</td>
+                          <td class="border border-slate-200 p-2.5">Peran swasta dan pemerintah berjalan berdampingan.</td>
+                          <td class="border border-slate-200 p-2.5">Stabilitas ekonomi lebih terjaga melalui regulasi negara.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="text-sm text-slate-700 mt-2"><strong>Sistem Ekonomi Pancasila (Demokrasi Ekonomi):</strong> Berlandaskan UUD 1945 Pasal 33, mengutamakan asas kekeluargaan, cabang produksi penting dikuasai negara, dan menolak <em>free fight liberalism</em> maupun <em>etatisme</em>.</p>
+                `
+              }
+            ]
+          },
+          {
+            id: "k10_t3",
+            number: "Bab 3",
+            title: "Pelaku dan Kegiatan Ekonomi",
+            summary: "Aktivitas produksi, distribusi, konsumsi serta interaksi antar pelaku ekonomi dalam diagram circular flow 2, 3, dan 4 sektor.",
+            sections: [
+              {
+                heading: "1. Tiga Kegiatan Pokok Ekonomi",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                    <li><strong>Produksi:</strong> Kegiatan menciptakan atau menambah nilai guna (utility) barang/jasa. Melibatkan 4 faktor produksi: <em>Alam (tanah)</em>, <em>Tenaga Kerja</em>, <em>Modal</em>, dan <em>Kewirausahaan</em>.</li>
+                    <li><strong>Distribusi:</strong> Kegiatan menyalurkan barang/jasa dari produsen ke konsumen (distribusi langsung, semi-langsung, dan tidak langsung).</li>
+                    <li><strong>Konsumsi:</strong> Kegiatan menghabiskan atau mengurangi nilai guna barang/jasa untuk memenuhi kebutuhan secara langsung.</li>
+                  </ul>
+                `
+              },
+              {
+                heading: "2. Pelaku Ekonomi & Diagram Circular Flow",
+                body: `
+                  <p class="mb-2">Terdapat <strong>4 Pelaku Ekonomi</strong> yang saling berinteraksi:</p>
+                  <ol class="list-decimal pl-5 space-y-1 text-slate-700 mb-3">
+                    <li><strong>Rumah Tangga Konsumen (RTK):</strong> Pemilik faktor produksi (tanah, tenaga kerja, modal, skill) yang menerima balas jasa berupa <em>sewa (rent), upah (wage), bunga (interest), dan laba (profit)</em>.</li>
+                    <li><strong>Rumah Tangga Produsen (RTP):</strong> Pengguna faktor produksi untuk menghasilkan barang/jasa.</li>
+                    <li><strong>Pemerintah (RTN):</strong> Regulator, konsumen, sekaligus produsen (melalui BUMN), menarik pajak dan menyalurkan subsidi/infrastruktur.</li>
+                    <li><strong>Masyarakat Luar Negeri (MLN):</strong> Pelaku kegiatan ekspor-impor, investasi asing, dan pertukaran tenaga kerja.</li>
+                  </ol>
+                  <div class="formula-box p-3.5 rounded-xl text-sm">
+                    <strong>Alur Circular Flow:</strong><br/>
+                    • <strong>2 Sektor (RTK & RTP):</strong> RTK menyerahkan faktor produksi ke RTP → RTP membayar sewa, upah, bunga, laba → RTK membeli barang/jasa dari RTP.<br/>
+                    • <strong>3 Sektor (+ Pemerintah):</strong> RTK dan RTP membayar pajak ke Pemerintah → Pemerintah memberi subsidi, gaji ASN, dan fasilitas publik.<br/>
+                    • <strong>4 Sektor (+ Masyarakat Luar Negeri):</strong> Terjadi arus ekspor (menghasilkan devisa masuk) dan impor (devisa keluar).
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: "k10_t4",
+            number: "Bab 4",
+            title: "Permintaan, Penawaran, dan Keseimbangan Pasar",
+            summary: "Hukum permintaan & penawaran, pergeseran kurva, perhitungan titik keseimbangan pasar, serta elastisitas harga.",
+            sections: [
+              {
+                heading: "1. Hukum Permintaan dan Penawaran",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                    <li><strong>Permintaan (Demand):</strong> Jumlah barang yang ingin dan mampu dibeli konsumen pada tingkat harga tertentu. <em>Hukum Permintaan:</em> Jika harga (P) naik, jumlah diminta (Qd) turun, dan sebaliknya (<em>ceteris paribus</em> / gradien negatif).</li>
+                    <li><strong>Penawaran (Supply):</strong> Jumlah barang yang ditawarkan produsen pada tingkat harga tertentu. <em>Hukum Penawaran:</em> Jika harga (P) naik, jumlah ditawarkan (Qs) naik, dan sebaliknya (gradien positif).</li>
+                    <li><strong>Perbedaan Pergerakan vs Pergeseran Kurva:</strong> Perubahan <em>harga barang itu sendiri</em> menyebabkan <strong>pergerakan sepanjang kurva</strong>. Perubahan faktor non-harga (pendapatan, selera, biaya produksi, teknologi) menyebabkan <strong>pergeseran kurva (shifting)</strong> ke kanan atau kiri.</li>
+                  </ul>
+                `
+              },
+              {
+                heading: "2. Rumus & Perhitungan Keseimbangan Pasar (Equilibrium)",
+                body: `
+                  <div class="formula-box p-3.5 rounded-xl my-2 text-sm space-y-1.5">
+                    <p><strong>Syarat Keseimbangan Pasar:</strong> <code>Qd = Qs</code> atau <code>Pd = Ps</code></p>
+                    <p><strong>Jika ada Pajak (t) per unit:</strong> Kurva penawaran bergeser naik → <code>Ps' = Ps + t</code> atau <code>Qs' = a + b(P - t)</code></p>
+                    <p><strong>Jika ada Subsidi (s) per unit:</strong> Kurva penawaran bergeser turun → <code>Ps' = Ps - s</code> atau <code>Qs' = a + b(P + s)</code></p>
+                  </div>
+                  <p class="text-sm text-slate-700"><strong>Contoh Hitungan:</strong> Diketahui fungsi permintaan <code>Qd = 80 - 2P</code> dan penawaran <code>Qs = -10 + P</code>. Tentukan harga (Pe) dan kuantitas keseimbangan (Qe)!<br/>
+                  <em>Jawab:</em> <code>Qd = Qs</code> → <code>80 - 2P = -10 + P</code> → <code>90 = 3P</code> → <strong>Pe = 30</strong>. Substitusi ke Qs: <code>Qe = -10 + 30 = 20</code>. Titik keseimbangan <strong>(20, 30)</strong>.</p>
+                `
+              },
+              {
+                heading: "3. Elastisitas Harga (Ed dan Es)",
+                body: `
+                  <p class="text-sm text-slate-700 mb-1">Rumus koefisien elastisitas: <code>E = (%ΔQ / %ΔP) = (ΔQ / ΔP) × (P / Q)</code> (nilai mutlak untuk permintaan).</p>
+                  <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+                    <li><strong>E &gt; 1 (Elastis):</strong> Barang mewah/banyak substitusi.</li>
+                    <li><strong>E &lt; 1 (Inelastis):</strong> Barang kebutuhan pokok (beras, garam).</li>
+                    <li><strong>E = 1 (Elastis Uniter):</strong> % perubahan harga = % perubahan jumlah.</li>
+                    <li><strong>E = ∞ (Elastis Sempurna)</strong> & <strong>E = 0 (Inelastis Sempurna)</strong>.</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: "k10_t5",
+            number: "Bab 5",
+            title: "Lembaga Jasa Keuangan",
+            summary: "Peran Otoritas Jasa Keuangan (OJK), perbankan, pasar modal, asuransi, dana pensiun, pegadaian, dan lembaga pembiayaan.",
+            sections: [
+              {
+                heading: "1. Otoritas Jasa Keuangan (OJK)",
+                body: `
+                  <p class="text-slate-700 mb-2"><strong>OJK</strong> adalah lembaga negara yang independen berdasarkan UU No. 21 Tahun 2011 yang bertugas menyelenggarakan sistem pengaturan dan pengawasan terintegrasi terhadap keseluruhan kegiatan di sektor jasa keuangan (perbankan, pasar modal, dan industri keuangan non-bank/IKNB) untuk melindungi konsumen dan menjaga stabilitas sistem keuangan.</p>
+                `
+              },
+              {
+                heading: "2. Perbankan & Industri Keuangan Non-Bank (IKNB)",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                    <li><strong>Bank Umum & BPR:</strong> Menghimpun dana (giro, tabungan, deposito) dan menyalurkan kredit. <em>Bank Syariah</em> beroperasi dengan prinsip bagi hasil (mudharabah, musyarakah) dan jual beli (murabahah) tanpa riba.</li>
+                    <li><strong>Pasar Modal (BEI):</strong> Tempat bertemunya pihak yang kelebihan dana (investor) dan yang membutuhkan dana jangka panjang melalui instrumen <em>saham (tanda kepemilikan)</em>, <em>obligasi (surat utang)</em>, dan <em>reksa dana</em>.</li>
+                    <li><strong>Asuransi:</strong> Lembaga pengalihan risiko dengan pembayaran premi rutin.</li>
+                    <li><strong>Dana Pensiun, Pegadaian, dan Leasing:</strong> Pegadaian menyalurkan pinjaman dengan jaminan barang bergerak; Leasing (sewa guna usaha) membiayai pengadaan barang modal.</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: "k10_t6",
+            number: "Bab 6",
+            title: "Bank Sentral, Sistem dan Alat Pembayaran",
+            summary: "Tujuan dan pilar tugas Bank Indonesia, sistem pembayaran tunai & nontunai (BI-FAST, QRIS), serta fungsi dan jenis uang.",
+            sections: [
+              {
+                heading: "1. Bank Sentral (Bank Indonesia)",
+                body: `
+                  <p class="mb-2 text-slate-700"><strong>Tujuan Tunggal Bank Indonesia:</strong> Mencapai dan memelihara kestabilan nilai rupiah (kestabilan terhadap barang/jasa yang tercermin dari laju inflasi, serta kestabilan terhadap mata uang asing/kurs).</p>
+                  <p class="font-semibold text-slate-900">Tiga Pilar Tugas Utama BI:</p>
+                  <ol class="list-decimal pl-5 text-slate-700 space-y-1">
+                    <li>Menetapkan dan melaksanakan kebijakan moneter.</li>
+                    <li>Mengatur dan menjaga kelancaran sistem pembayaran.</li>
+                    <li>Menjaga stabilitas sistem keuangan (makroprudensial).</li>
+                  </ol>
+                `
+              },
+              {
+                heading: "2. Sistem Pembayaran & Uang",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                    <li><strong>Alat Pembayaran Tunai:</strong> Uang kartal (uang kertas dan logam) yang hak tunggal pencetakannya dipegang BI.</li>
+                    <li><strong>Alat Pembayaran Nontunai:</strong> Cek, bilyet giro, kartu debit/kredit, uang elektronik (e-money), kanal <strong>QRIS</strong>, dan sistem transfer real-time <strong>BI-FAST</strong> serta <strong>BI-RTGS</strong> (untuk transaksi bernilai besar &gt; Rp100 juta).</li>
+                    <li><strong>Fungsi Uang:</strong> <em>Fungsi Asli</em> (alat tukar & satuan hitung); <em>Fungsi Turunan</em> (alat pembayaran sah, penyimpan kekayaan, pemindah kekayaan, pendorong kegiatan ekonomi).</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: "k10_t7",
+            number: "Bab 7",
+            title: "Badan Usaha dalam Perekonomian",
+            summary: "Karakteristik dan peran BUMN, BUMD, BUMS, serta Koperasi sebagai soko guru perekonomian Indonesia.",
+            sections: [
+              {
+                heading: "1. BUMN, BUMD, dan BUMS",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                    <li><strong>BUMN (Badan Usaha Milik Negara):</strong> Seluruh atau sebagian besar modalnya dimiliki negara. Terdiri atas <strong>Perum</strong> (bertujuan melayani kepentingan umum sekaligus memupuk keuntungan, modal seluruhnya milik negara) dan <strong>Persero</strong> (berbentuk PT, minimal 51% saham milik negara, berorientasi laba, contoh: Pertamina, BRI, PLN).</li>
+                    <li><strong>BUMD:</strong> Didirikan pemerintah daerah untuk meningkatkan PAD dan layanan publik daerah (contoh: Bank Jatim, PDAM).</li>
+                    <li><strong>BUMS:</strong> Modal dimiliki pihak swasta (Perseorangan, Firma, CV, dan Perseroan Terbatas/PT).</li>
+                  </ul>
+                `
+              },
+              {
+                heading: "2. Koperasi",
+                body: `
+                  <p class="text-slate-700"><strong>Koperasi</strong> adalah badan usaha yang beranggotakan orang-seorang atau badan hukum koperasi dengan berlandaskan prinsip koperasi sekaligus gerakan ekonomi rakyat berdasar atas asas kekeluargaan. Perangkat organisasi koperasi terdiri atas: <strong>Rapat Anggota (kekuasaan tertinggi)</strong>, <strong>Pengurus</strong>, dan <strong>Pengawas</strong>.</p>
+                `
+              }
+            ]
+          }
+        ]
+      },
+
+      kelas11: {
+        title: "Materi Ekonomi Kelas 11",
+        subtitle: "Ekonomi Makro: Pendapatan Nasional, Ketenagakerjaan, Inflasi, Kebijakan Moneter-Fiskal & Kerjasama Internasional",
+        badgeColor: "blue",
+        topics: [
+          {
+            id: "k11_t1",
+            number: "Bab 1",
+            title: "Badan Usaha & Perhitungan SHU Koperasi",
+            summary: "Tata kelola badan usaha dalam perekonomian dan rumus lengkap pembagian Sisa Hasil Usaha (SHU) koperasi.",
+            sections: [
+              {
+                heading: "1. Peran Strategis Badan Usaha",
+                body: `
+                  <p class="text-slate-700">BUMN mengelola cabang produksi strategis yang menguasai hajat hidup orang banyak; BUMS menggerakkan investasi, inovasi, dan penciptaan lapangan kerja; sedangkan Koperasi memberdayakan ekonomi anggota secara demokratis (<em>one man one vote</em>).</p>
+                `
+              },
+              {
+                heading: "2. Rumus & Contoh Perhitungan SHU Koperasi",
+                body: `
+                  <div class="formula-box p-3.5 rounded-xl my-2 text-sm space-y-1.5">
+                    <p><strong>SHU Anggota = Jasa Modal (JMA) + Jasa Anggota/Usaha (JUA)</strong></p>
+                    <p>• <code>JMA = (Simpanan Anggota / Total Simpanan Koperasi) × % Jasa Modal × Total SHU</code></p>
+                    <p>• <code>JUA = (Transaksi Anggota / Total Penjualan Koperasi) × % Jasa Usaha × Total SHU</code></p>
+                    <p class="text-xs text-slate-600"><em>Catatan: Simpanan sukarela tidak diperhitungkan dalam modal koperasi (hanya simpanan pokok & wajib).</em></p>
+                  </div>
+                  <p class="text-sm text-slate-700"><strong>Contoh:</strong> Total SHU Koperasi Rp40.000.000. Alokasi Jasa Modal 20% dan Jasa Usaha 25%. Total simpanan koperasi Rp50.000.000 dan total penjualan Rp100.000.000. Budi memiliki simpanan Rp2.500.000 dan berbelanja Rp4.000.000.<br/>
+                  • <code>JMA Budi = (2,5 jt / 50 jt) × (20% × 40 jt) = 0,05 × 8 jt = Rp400.000</code><br/>
+                  • <code>JUA Budi = (4 jt / 100 jt) × (25% × 40 jt) = 0,04 × 10 jt = Rp400.000</code><br/>
+                  • <strong>Total SHU Budi = Rp800.000</strong>.</p>
+                `
+              }
+            ]
+          },
+          {
+            id: "k11_t2",
+            number: "Bab 2",
+            title: "Pendapatan Nasional dan Kesenjangan Ekonomi",
+            summary: "Konsep PDB hingga DI, tiga metode perhitungan pendapatan nasional, pendapatan per kapita, serta Kurva Lorenz dan Koefisien Gini.",
+            sections: [
+              {
+                heading: "1. Konsep Agregat Pendapatan Nasional",
+                body: `
+                  <div class="formula-box p-3.5 rounded-xl my-2 text-sm space-y-1">
+                    <p>1. <strong>GDP (PDB):</strong> Nilai barang/jasa akhir yang dihasilkan di dalam wilayah suatu negara (WNI + WNA di dalam negeri).</p>
+                    <p>2. <strong>GNP (PNB):</strong> <code>GDP + Pendapatan WNI di luar negeri - Pendapatan WNA di dalam negeri</code> (atau <code>GDP ± Pendapatan Neto Luar Negeri</code>).</p>
+                    <p>3. <strong>NNP:</strong> <code>GNP - Penyusutan (Depresiasi)</code></p>
+                    <p>4. <strong>NNI:</strong> <code>NNP - Pajak Tidak Langsung + Subsidi</code></p>
+                    <p>5. <strong>PI (Personal Income):</strong> <code>(NNI + Transfer Payment) - (Laba Ditahan + Iuran Asuransi + Iuran Jaminan Sosial + Pajak Perseroan)</code></p>
+                    <p>6. <strong>DI (Disposable Income):</strong> <code>PI - Pajak Langsung (PPh)</code> → siap dibelanjakan atau ditabung.</p>
+                  </div>
+                `
+              },
+              {
+                heading: "2. Tiga Metode Perhitungan Pendapatan Nasional",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1.5 text-slate-700 text-sm">
+                    <li><strong>Pendekatan Produksi:</strong> Menjumlahkan nilai tambah (<em>value added</em>) setiap sektor produksi: <code>Y = (P1×Q1) + (P2×Q2) + ... + (Pn×Qn)</code>.</li>
+                    <li><strong>Pendekatan Pendapatan:</strong> Menjumlahkan balas jasa faktor produksi: <code>Y = r (sewa) + w (upah) + i (bunga) + p (laba)</code>.</li>
+                    <li><strong>Pendekatan Pengeluaran:</strong> Menjumlahkan seluruh pengeluaran pelaku ekonomi: <code>Y = C (Konsumsi) + I (Investasi) + G (Belanja Pemerintah) + (X - M) (Ekspor Neto)</code>.</li>
+                  </ul>
+                `
+              },
+              {
+                heading: "3. Pendapatan Per Kapita & Distribusi Pendapatan",
+                body: `
+                  <p class="text-sm text-slate-700 mb-1"><strong>Pendapatan Per Kapita:</strong> <code>PDB (atau PNB) / Jumlah Penduduk</code>.</p>
+                  <p class="text-sm text-slate-700"><strong>Ketimpangan Distribusi Pendapatan</strong> diukur dengan <strong>Kurva Lorenz</strong> dan <strong>Koefisien Gini (0 sampai 1)</strong>: semakin mendekati <strong>0</strong> distribusi pendapatan semakin merata; semakin mendekati <strong>1</strong> ketimpangan semakin tinggi (&lt;0,3 rendah; 0,3–0,5 sedang; &gt;0,5 tinggi).</p>
+                `
+              }
+            ]
+          },
+          {
+            id: "k11_t3",
+            number: "Bab 3",
+            title: "Pertumbuhan dan Pembangunan Ekonomi",
+            summary: "Perbedaan pertumbuhan vs pembangunan ekonomi, rumus laju pertumbuhan, teori klasik hingga Rostow, dan Indeks Pembangunan Manusia (IPM).",
+            sections: [
+              {
+                heading: "1. Perbedaan Pertumbuhan & Pembangunan Ekonomi",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                    <li><strong>Pertumbuhan Ekonomi:</strong> Kenaikan output/PDB riil dari tahun ke tahun secara <em>kuantitatif</em> tanpa memperhatikan perubahan struktur ekonomi atau pemerataan.</li>
+                    <li><strong>Pembangunan Ekonomi:</strong> Proses kenaikan PDB yang disertai perubahan struktur ekonomi, pemerataan pendapatan, penurunan kemiskinan, dan peningkatan kualitas hidup (<em>kuantitatif & kualitatif</em>).</li>
+                  </ul>
+                  <div class="formula-box p-3 rounded-xl my-2 text-sm">
+                    <strong>Rumus Laju Pertumbuhan Ekonomi:</strong> <code>g = [(PDB_t - PDB_(t-1)) / PDB_(t-1)] × 100%</code> (menggunakan PDB Riil / harga konstan).
+                  </div>
+                `
+              },
+              {
+                heading: "2. Teori Pertumbuhan Ekonomi & Indikator IPM",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                    <li><strong>Klasik (Adam Smith & David Ricardo):</strong> Pertumbuhan dipengaruhi akumulasi modal, pertumbuhan penduduk, dan luas tanah.</li>
+                    <li><strong>Schumpeter:</strong> Peran sentral <em>wirausahawan (entrepreneur)</em> yang melakukan inovasi.</li>
+                    <li><strong>Walt Whitman Rostow (5 Tahap):</strong> Masyarakat Tradisional → Prasyarat Lepas Landas → Lepas Landas (<em>Take-Off</em>) → Menuju Kedewasaan → Konsumsi Tinggi.</li>
+                    <li><strong>Indeks Pembangunan Manusia (IPM/HDI):</strong> Diukur dari 3 dimensi: <em>Umur panjang & hidup sehat</em> (Angka Harapan Hidup), <em>Pengetahuan</em> (HLS & RLS), dan <em>Standar hidup layak</em> (pengeluaran per kapita).</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: "k11_t4",
+            number: "Bab 4",
+            title: "Ketenagakerjaan",
+            summary: "Konsep angkatan kerja, TPAK, jenis pengangguran (friksional, struktural, siklikal, musiman) dan solusi mengatasinya.",
+            sections: [
+              {
+                heading: "1. Konsep Ketenagakerjaan & TPAK",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                    <li><strong>Penduduk Usia Kerja:</strong> Penduduk berumur 15 tahun ke atas. Terbagi menjadi <strong>Angkatan Kerja</strong> (bekerja + menganggur aktif mencari kerja) dan <strong>Bukan Angkatan Kerja</strong> (pelajar/mahasiswa, ibu rumah tangga, pensiunan).</li>
+                    <li><strong>Tingkat Partisipasi Angkatan Kerja (TPAK):</strong> <code>(Angkatan Kerja / Penduduk Usia Kerja) × 100%</code>.</li>
+                    <li><strong>Tingkat Pengangguran Terbuka (TPT):</strong> <code>(Jumlah Pengangguran / Angkatan Kerja) × 100%</code>.</li>
+                  </ul>
+                `
+              },
+              {
+                heading: "2. Jenis Pengangguran & Cara Mengatasinya",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1.5 text-slate-700 text-sm">
+                    <li><strong>Pengangguran Friksional:</strong> Sementara akibat peralihan kerja atau pencari kerja baru menunggu pekerjaan ideal. <em>Solusi:</em> Memperluas informasi lowongan kerja (job fair/portal kerja).</li>
+                    <li><strong>Pengangguran Struktural:</strong> Ketidaksesuaian keterampilan pekerja dengan perubahan struktur ekonomi/teknologi (misal otomatisasi). <em>Solusi:</em> Pelatihan vokasi (reskilling/upskilling) di BLK.</li>
+                    <li><strong>Pengangguran Siklikal (Konjungtur):</strong> Akibat kemerosotan ekonomi/resesi sehingga perusahaan mengurangi produksi dan melakukan PHK. <em>Solusi:</em> Kebijakan fiskal/moneter ekspansif untuk mendorong daya beli.</li>
+                    <li><strong>Pengangguran Musiman:</strong> Terjadi pada pergantian musim (misal petani menunggu masa panen). <em>Solusi:</em> Pemberian keterampilan usaha sampingan.</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: "k11_t5",
+            number: "Bab 5",
+            title: "Indeks Harga dan Inflasi",
+            summary: "Perhitungan IHK, laju inflasi, jenis inflasi (demand-pull & cost-push), dampak bagi masyarakat, dan cara pengendaliannya.",
+            sections: [
+              {
+                heading: "1. Indeks Harga Konsumen (IHK) & Laju Inflasi",
+                body: `
+                  <div class="formula-box p-3.5 rounded-xl my-2 text-sm space-y-1">
+                    <p>• <strong>Indeks Harga Tidak Tertimbang:</strong> <code>IH = (ΣPn / ΣPo) × 100</code></p>
+                    <p>• <strong>Indeks Laspeyres (IL):</strong> <code>(Σ(Pn × Qo) / Σ(Po × Qo)) × 100</code> (timbangan tahun dasar)</p>
+                    <p>• <strong>Laju Inflasi:</strong> <code>[(IHK_t - IHK_(t-1)) / IHK_(t-1)] × 100%</code></p>
+                  </div>
+                  <p class="text-sm text-slate-700"><strong>Tingkat Keparahan Inflasi:</strong> Ringan (&lt;10%/tahun), Sedang (10%–30%/tahun), Berat (30%–100%/tahun), Hiperinflasi (&gt;100%/tahun).</p>
+                `
+              },
+              {
+                heading: "2. Penyebab & Dampak Inflasi",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                    <li><strong>Demand-Pull Inflation:</strong> Inflasi akibat tarikan permintaan agregat yang melampaui kapasitas produksi.</li>
+                    <li><strong>Cost-Push Inflation:</strong> Inflasi akibat dorongan kenaikan biaya produksi (misal kenaikan harga BBM atau upah buruh).</li>
+                    <li><strong>Dampak Inflasi:</strong> Merugikan masyarakat berpenghasilan tetap (ASN/pensiunan), kreditur (pemberi pinjaman), dan penabung; namun menguntungkan debitur (peminjam) dan spekulan aset riil.</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: "k11_t6",
+            number: "Bab 6",
+            title: "Kebijakan Moneter dan Kebijakan Fiskal",
+            summary: "Instrumen pengendalian ekonomi oleh Bank Indonesia (moneter) dan Pemerintah (fiskal) pada kondisi inflasi maupun resesi.",
+            sections: [
+              {
+                heading: "1. Kebijakan Moneter (Oleh Bank Indonesia)",
+                body: `
+                  <p class="text-sm text-slate-700 mb-2">Mengatur jumlah uang beredar (JUB) melalui 4 instrumen utama:</p>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-sm border-collapse border border-slate-200 my-2">
+                      <thead class="bg-slate-100">
+                        <tr>
+                          <th class="border border-slate-200 p-2 text-left">Instrumen Moneter</th>
+                          <th class="border border-slate-200 p-2 text-left">Saat Inflasi (Kontraktif / Tight Money)</th>
+                          <th class="border border-slate-200 p-2 text-left">Saat Resesi/Deflasi (Ekspansif / Easy Money)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="border border-slate-200 p-2 font-semibold">Operasi Pasar Terbuka (OPT)</td>
+                          <td class="border border-slate-200 p-2">Menjual SBI / SBN (menyerap uang beredar)</td>
+                          <td class="border border-slate-200 p-2">Membeli kembali SBI / SBN (menambah uang)</td>
+                        </tr>
+                        <tr>
+                          <td class="border border-slate-200 p-2 font-semibold">Politik Diskonto (BI Rate)</td>
+                          <td class="border border-slate-200 p-2">Menaikkan suku bunga acuan</td>
+                          <td class="border border-slate-200 p-2">Menurunkan suku bunga acuan</td>
+                        </tr>
+                        <tr>
+                          <td class="border border-slate-200 p-2 font-semibold">Giro Wajib Minimum (GWM)</td>
+                          <td class="border border-slate-200 p-2">Menaikkan rasio cadangan kas bank</td>
+                          <td class="border border-slate-200 p-2">Menurunkan rasio cadangan kas bank</td>
+                        </tr>
+                        <tr>
+                          <td class="border border-slate-200 p-2 font-semibold">Kredit Selektif</td>
+                          <td class="border border-slate-200 p-2">Memperketat syarat pemberian kredit</td>
+                          <td class="border border-slate-200 p-2">Melonggarkan syarat pemberian kredit</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `
+              },
+              {
+                heading: "2. Kebijakan Fiskal (Oleh Pemerintah)",
+                body: `
+                  <p class="text-sm text-slate-700">Mengatur penerimaan dan pengeluaran negara melalui <strong>APBN (Pajak & Belanja Pemerintah)</strong>:</p>
+                  <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm mt-1">
+                    <li><strong>Kebijakan Fiskal Kontraktif (mengatasi inflasi):</strong> Menaikkan tarif pajak dan mengurangi belanja negara (anggaran surplus).</li>
+                    <li><strong>Kebijakan Fiskal Ekspansif (mengatasi resesi/pengangguran):</strong> Menurunkan tarif pajak serta meningkatkan belanja infrastruktur dan bantuan sosial (anggaran defisit).</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: "k11_t7",
+            number: "Bab 7",
+            title: "Kerjasama Ekonomi Internasional",
+            summary: "Manfaat kerjasama antarnegara, bentuk hubungan bilateral/regional/multilateral, dan lembaga ekonomi internasional.",
+            sections: [
+              {
+                heading: "1. Bentuk & Lembaga Kerjasama Internasional",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1.5 text-slate-700 text-sm">
+                    <li><strong>Bentuk Kerjasama:</strong> <em>Bilateral</em> (2 negara, contoh: Indonesia–Jepang IJEPA), <em>Regional</em> (satu kawasan, contoh: ASEAN, AFTA, APEC, Uni Eropa), dan <em>Multilateral</em> (banyak negara lintas kawasan, contoh: WTO, IMF, World Bank).</li>
+                    <li><strong>Lembaga Penting:</strong>
+                      <br/>• <strong>WTO:</strong> Mengatur kelancaran dan penyelesaian sengketa perdagangan bebas dunia.
+                      <br/>• <strong>IMF:</strong> Menjaga stabilitas moneter internasional dan membantu negara yang mengalami krisis neraca pembayaran.
+                      <br/>• <strong>World Bank (IBRD):</strong> Memberikan pinjaman jangka panjang untuk pembangunan infrastruktur & pengentasan kemiskinan negara berkembang.
+                      <br/>• <strong>AFTA:</strong> Kawasan perdagangan bebas ASEAN untuk menurunkan tarif bea masuk antaranggota ASEAN.
+                    </li>
+                  </ul>
+                `
+              }
+            ]
+          }
+        ]
+      },
+
+      kelas12: {
+        title: "Materi Ekonomi Kelas 12",
+        subtitle: "Akuntansi Dasar, Kebijakan Fiskal APBN/APBD, Perpajakan, dan Ekonomi Internasional",
+        badgeColor: "amber",
+        topics: [
+          {
+            id: "k12_t1",
+            number: "Bab 1",
+            title: "Persamaan Dasar Akuntansi & Laporan Keuangan",
+            summary: "Konsep Aset = Liabilitas + Ekuitas, analisis mekanisme debit/kredit transaksi, serta penyusunan Laporan Laba Rugi, Perubahan Ekuitas, dan Neraca.",
+            sections: [
+              {
+                heading: "1. Rumus Persamaan Dasar Akuntansi",
+                body: `
+                  <div class="formula-box p-3.5 rounded-xl my-2 text-sm space-y-1">
+                    <p class="text-base font-bold text-emerald-900">ASET (Harta) = LIABILITAS (Utang) + EKUITAS (Modal)</p>
+                    <p>Pengembangan dengan akun nominal: <code>Aset = Liabilitas + Ekuitas Awal + Pendapatan - Beban - Prive</code></p>
+                  </div>
+                  <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                    <li><strong>Setoran Modal Pemilik:</strong> Kas (+) dan Ekuitas (+).</li>
+                    <li><strong>Pembelian Peralatan Secara Kredit:</strong> Peralatan (+) dan Utang Usaha (+).</li>
+                    <li><strong>Pendapatan Jasa Diterima Tunai:</strong> Kas (+) dan Ekuitas (+) [keterangan: Pendapatan].</li>
+                    <li><strong>Pembayaran Beban Sewa/Gaji:</strong> Kas (-) dan Ekuitas (-) [keterangan: Beban].</li>
+                    <li><strong>Pengambilan Pribadi (Prive):</strong> Kas (-) dan Ekuitas (-) [keterangan: Prive].</li>
+                  </ul>
+                `
+              },
+              {
+                heading: "2. Urutan Penyusunan Laporan Keuangan",
+                body: `
+                  <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 text-sm">
+                    <li><strong>Laporan Laba Rugi (Income Statement):</strong> <code>Laba/Rugi Bersih = Total Pendapatan - Total Beban</code>.</li>
+                    <li><strong>Laporan Perubahan Ekuitas:</strong> <code>Ekuitas Akhir = Ekuitas Awal + Laba Bersih (atau - Rugi Bersih) - Prive</code>.</li>
+                    <li><strong>Laporan Posisi Keuangan (Neraca):</strong> Menyajikan saldo akhir <em>Aset</em> di sisi kiri/atas yang harus seimbang dengan <em>Liabilitas + Ekuitas Akhir</em>.</li>
+                  </ol>
+                `
+              }
+            ]
+          },
+          {
+            id: "k12_t2",
+            number: "Bab 2",
+            title: "APBN dan APBD",
+            summary: "Fungsi APBN/APBD, struktur pendapatan dan belanja negara/daerah, mekanisme penyusunan bersama DPR/DPRD, serta dampak defisit anggaran.",
+            sections: [
+              {
+                heading: "1. Enam Fungsi APBN & APBD (UU No. 17 Tahun 2003)",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                    <li><strong>Otorisasi:</strong> Dasar melaksanakan pendapatan dan belanja pada tahun bersangkutan.</li>
+                    <li><strong>Perencanaan:</strong> Pedoman bagi manajemen dalam merencanakan kegiatan.</li>
+                    <li><strong>Pengawasan:</strong> Pedoman menilai kesesuaian penyelenggaraan pemerintahan.</li>
+                    <li><strong>Alokasi:</strong> Diarahkan untuk mengurangi pengangguran, pemborosan sumber daya, serta meningkatkan efisiensi perekonomian.</li>
+                    <li><strong>Distribusi:</strong> Kebijakan anggaran harus memperhatikan rasa keadilan dan kepatutan (subsidi, bansos).</li>
+                    <li><strong>Stabilisasi:</strong> Alat memelihara dan mengupayakan keseimbangan fundamental perekonomian (mengendalikan inflasi/resesi).</li>
+                  </ul>
+                `
+              },
+              {
+                heading: "2. Struktur Penerimaan, Belanja & Pembiayaan",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                    <li><strong>Pendapatan Negara:</strong> Penerimaan Perpajakan (porsi terbesar), Penerimaan Negara Bukan Pajak (PNBP seperti SDA, laba BUMN), dan Hibah.</li>
+                    <li><strong>Belanja Negara:</strong> Belanja Pemerintah Pusat (belanja pegawai, barang, modal, subsidi, bunga utang) dan <strong>Transfer ke Daerah (TKD)</strong> meliputi DBH, DAU, DAK, dan Dana Desa.</li>
+                    <li><strong>Kebijakan Anggaran:</strong> <em>Surplus</em> (Pendapatan &gt; Belanja), <em>Berimbang</em> (Pendapatan = Belanja), <em>Defisit</em> (Pendapatan &lt; Belanja, ditutup melalui pembiayaan utang/SBN).</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: "k12_t3",
+            number: "Bab 3",
+            title: "Perpajakan",
+            summary: "Fungsi dan asas pemungutan pajak, perbedaan pajak dengan pungutan resmi lainnya, serta cara menghitung PPh Pasal 21, PBB, dan PPN.",
+            sections: [
+              {
+                heading: "1. Fungsi Pajak & Sistem Tarif",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                    <li><strong>Fungsi Budgetair (Anggaran):</strong> Sumber utama pemasukan kas negara untuk membiayai pengeluaran negara.</li>
+                    <li><strong>Fungsi Regulerend (Mengatur):</strong> Alat mengatur kebijakan sosial-ekonomi (misal: tarif tinggi atas barang mewah/PPnBM atau cukai rokok).</li>
+                    <li><strong>Tarif Pajak:</strong> <em>Progresif</em> (% naik seiring kenaikan objek pajak, contoh PPh), <em>Proporsional</em> (% tetap, contoh PPN), <em>Degresif</em> (% menurun), dan <em>Tetap</em> (nominal sama, contoh Bea Meterai Rp10.000).</li>
+                  </ul>
+                `
+              },
+              {
+                heading: "2. Rumus & Contoh Perhitungan Pajak (PPh 21, PBB, PPN)",
+                body: `
+                  <div class="formula-box p-3.5 rounded-xl my-2 text-sm space-y-2">
+                    <div>
+                      <strong>A. PPh Pasal 21 (UU HPP):</strong><br/>
+                      <code>PKP = Penghasilan Neto Setahun - PTKP</code> (PTKP TK/0 = Rp54.000.000; tambahan Kawin = Rp4.500.000; per tanggungan maks. 3 = Rp4.500.000).<br/>
+                      Lapisan Tarif PPh OP: 0–60 jt (<strong>5%</strong>); &gt;60–250 jt (<strong>15%</strong>); &gt;250–500 jt (<strong>25%</strong>); &gt;500 jt–5 M (<strong>30%</strong>); &gt;5 M (<strong>35%</strong>).
+                    </div>
+                    <div>
+                      <strong>B. Pajak Bumi dan Bangunan (PBB-P2):</strong><br/>
+                      <code>NJOP Total = NJOP Bumi + NJOP Bangunan</code> → <code>NJOPKP = NJOP Total - NJOPTKP</code> → <code>PBB Terutang = Tarif (maks 0,5%) × NJOPKP</code>.
+                    </div>
+                    <div>
+                      <strong>C. PPN:</strong> <code>PPN = Tarif PPN × Harga Jual (Dasar Pengenaan Pajak)</code>.
+                    </div>
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: "k12_t4",
+            number: "Bab 4",
+            title: "Ekonomi Internasional",
+            summary: "Teori keunggulan mutlak & komparatif, kebijakan perdagangan internasional, perhitungan kurs jual/beli valuta asing, serta neraca pembayaran.",
+            sections: [
+              {
+                heading: "1. Teori Perdagangan Internasional",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                    <li><strong>Keunggulan Mutlak (Adam Smith):</strong> Negara berspesialisasi pada produk yang dapat dihasilkan lebih banyak/murah secara mutlak dibanding negara lain.</li>
+                    <li><strong>Keunggulan Komparatif (David Ricardo):</strong> Meskipun satu negara unggul mutlak pada dua produk sekaligus, perdagangan tetap menguntungkan jika masing-masing negara berspesialisasi pada produk dengan <em>biaya peluang terkecil</em> (keunggulan relatif terbesar).</li>
+                  </ul>
+                `
+              },
+              {
+                heading: "2. Kebijakan Proteksi & Kurs Valuta Asing",
+                body: `
+                  <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm mb-2">
+                    <li><strong>Kebijakan Perdagangan:</strong> <em>Tarif</em> (pajak barang impor), <em>Kuota</em> (pembatasan jumlah fisik impor), <em>Subsidi</em> (bantuan produksi dalam negeri), <em>Larangan Ekspor/Impor</em>, dan <em>Dumping</em> (menjual di luar negeri lebih murah daripada di dalam negeri).</li>
+                  </ul>
+                  <div class="formula-box p-3.5 rounded-xl text-sm">
+                    <strong>Aturan Emas Kurs Valuta Asing (Sudut Pandang Bank / Money Changer):</strong><br/>
+                    • Jika kita <strong>menukar Valas ke Rupiah</strong> → Bank membeli valas kita → Gunakan <strong>KURS BELI</strong> (<code>Valas × Kurs Beli</code>).<br/>
+                    • Jika kita <strong>menukar Rupiah ke Valas</strong> → Bank menjual valas ke kita → Gunakan <strong>KURS JUAL</strong> (<code>Rupiah ÷ Kurs Jual</code>).
+                  </div>
+                `
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    /**
+     * ============================================================================
+     * DATA CONTOH SOAL LITERASI HOTS & PEMBAHASAN INTERAKTIF (6 STUDI KASUS)
+     * ============================================================================
+     */
+    const HOTS_EXAMPLES = [
+      {
+        id: "hots_1",
+        level: "Kelas 10 • Literasi Keuangan & Biaya Peluang",
+        title: "Dilema Alokasi Dana dan Biaya Peluang Wirausaha Muda",
+        stimulus: `
+          <p class="mb-2">Setelah menamatkan pendidikan SMK jurusan Tata Boga, Nabila memiliki tabungan sebesar Rp15.000.000. Ia dihadapkan pada tiga pilihan untuk satu tahun ke depan:</p>
+          <ol class="list-decimal pl-5 space-y-1 mb-2">
+            <li>Menerima tawaran menjadi asisten koki di sebuah kafe dengan gaji bersih <strong>Rp3.200.000/bulan</strong>.</li>
+            <li>Bekerja sebagai staf administrasi di perusahaan katering dengan gaji bersih <strong>Rp3.500.000/bulan</strong>.</li>
+            <li>Membuka usaha katering rumahan sendiri dengan proyeksi keuntungan bersih <strong>Rp4.000.000/bulan</strong> setelah menggunakan seluruh tabungannya sebagai modal awal.</li>
+          </ol>
+          <p>Setelah berdiskusi dengan keluarganya, Nabila memutuskan untuk membuka usaha katering rumahan sendiri.</p>
+        `,
+        question: "Berdasarkan wacana di atas, berapakah besarnya biaya peluang (opportunity cost) eksplisit per bulan yang ditanggung Nabila atas keputusannya tersebut, dan mengapa konsep ini penting dalam pengambilan keputusan ekonomi?",
+        answerKey: "Rp3.500.000 per bulan (bekerja sebagai staf administrasi perusahaan katering).",
+        explanation: `
+          <p class="mb-2"><strong>Langkah Analisis HOTS (C4 - Menganalisis):</strong></p>
+          <ul class="list-disc pl-5 space-y-1 text-sm">
+            <li><strong>Identifikasi alternatif yang dikorbankan:</strong> Dengan memilih membuka usaha katering sendiri, Nabila melepaskan dua peluang pekerjaan, yaitu menjadi asisten koki (Rp3.200.000/bulan) dan menjadi staf administrasi katering (Rp3.500.000/bulan).</li>
+            <li><strong>Terapkan konsep Biaya Peluang:</strong> Biaya peluang bukan penjumlahan seluruh alternatif yang ditinggalkan, melainkan <strong>nilai alternatif terbaik tunggal</strong> yang dikorbankan.</li>
+            <li><strong>Perbandingan nilai:</strong> Antara Rp3.200.000 dan Rp3.500.000, alternatif terbaik yang dikorbankan adalah <strong>Rp3.500.000/bulan</strong>.</li>
+            <li><strong>Kesimpulan Evaluatif:</strong> Karena proyeksi laba usaha katering (Rp4.000.000/bulan) lebih besar daripada biaya peluangnya (Rp3.500.000/bulan), keputusan Nabila menghasilkan <em>laba ekonomi positif</em> sebesar Rp500.000/bulan (belum memperhitungkan bunga tabungan yang hilang).</li>
+          </ul>
+        `
+      },
+      {
+        id: "hots_2",
+        level: "Kelas 10 • Analisis Mekanisme Pasar & Kebijakan Pajak",
+        title: "Dampak Penerapan Cukai Minuman Berpemanis terhadap Keseimbangan Pasar",
+        stimulus: `
+          <p class="mb-2">Untuk menekan angka obesitas dan diabetes, pemerintah berencana menerapkan cukai spesifik sebesar <strong>Rp2.000 per botol</strong> pada minuman berpemanis dalam kemasan. Diketahui fungsi permintaan pasar minuman tersebut adalah <code>Qd = 50.000 - 4P</code> dan fungsi penawaran sebelum cukai adalah <code>Qs = -10.000 + 6P</code> (P dalam rupiah, Q dalam botol).</p>
+        `,
+        question: "Analisislah perubahan harga dan kuantitas keseimbangan pasar setelah diberlakukannya cukai tersebut, serta hitunglah berapa beban cukai yang ditanggung oleh konsumen per botol!",
+        answerKey: "Keseimbangan bergeser dari (P = Rp6.000; Q = 26.000 botol) menjadi (P' = Rp7.200; Q' = 21.200 botol). Beban cukai konsumen = Rp1.200/botol.",
+        explanation: `
+          <p class="mb-2"><strong>Langkah Penyelesaian Matematis & Analisis Ekonomi:</strong></p>
+          <ol class="list-decimal pl-5 space-y-1 text-sm">
+            <li><strong>Keseimbangan Awal (Sebelum Cukai):</strong><br/>
+              <code>Qd = Qs</code> → <code>50.000 - 4P = -10.000 + 6P</code> → <code>60.000 = 10P</code> → <strong>Pe = Rp6.000</strong>.<br/>
+              <code>Qe = 50.000 - 4(6.000) = 26.000 botol</code>.
+            </li>
+            <li><strong>Fungsi Penawaran Setelah Cukai (t = Rp2.000):</strong><br/>
+              Pajak mengurangi harga bersih yang diterima produsen (<code>P - t</code>):<br/>
+              <code>Qs' = -10.000 + 6(P - 2.000) = -10.000 + 6P - 12.000 = -22.000 + 6P</code>.
+            </li>
+            <li><strong>Keseimbangan Baru (Setelah Cukai):</strong><br/>
+              <code>Qd = Qs'</code> → <code>50.000 - 4P = -22.000 + 6P</code> → <code>72.000 = 10P</code> → <strong>Pe' = Rp7.200</strong>.<br/>
+              <code>Qe' = 50.000 - 4(7.200) = 21.200 botol</code> (konsumsi turun 4.800 botol).
+            </li>
+            <li><strong>Distribusi Beban Pajak:</strong> Konsumen membayar lebih mahal sebesar <code>Rp7.200 - Rp6.000 = Rp1.200/botol</code>, sedangkan produsen menanggung sisanya sebesar <code>Rp2.000 - Rp1.200 = Rp800/botol</code>.</li>
+          </ol>
+        `
+      },
+      {
+        id: "hots_3",
+        level: "Kelas 11 • Literasi Data Makroekonomi & Pendapatan Nasional",
+        title: "Evaluasi Pertumbuhan Riil dan Kesejahteraan Penduduk Negara Nusantara",
+        stimulus: `
+          <p class="mb-2">Perhatikan data makroekonomi Negara Nusantara tahun 2024 dan 2025 berikut ini:</p>
+          <div class="overflow-x-auto my-2">
+            <table class="w-full text-xs sm:text-sm border border-slate-200">
+              <thead class="bg-slate-100">
+                <tr>
+                  <th class="border border-slate-200 p-2 text-left">Indikator Ekonomi</th>
+                  <th class="border border-slate-200 p-2 text-right">Tahun 2024</th>
+                  <th class="border border-slate-200 p-2 text-right">Tahun 2025</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="border border-slate-200 p-2">PDB Nominal (Triliun Rp)</td><td class="border border-slate-200 p-2 text-right">2.000</td><td class="border border-slate-200 p-2 text-right">2.240</td></tr>
+                <tr><td class="border border-slate-200 p-2">PDB Riil Harga Konstan (Triliun Rp)</td><td class="border border-slate-200 p-2 text-right">1.600</td><td class="border border-slate-200 p-2 text-right">1.680</td></tr>
+                <tr><td class="border border-slate-200 p-2">Jumlah Penduduk (Juta Jiwa)</td><td class="border border-slate-200 p-2 text-right">100</td><td class="border border-slate-200 p-2 text-right">102</td></tr>
+                <tr><td class="border border-slate-200 p-2">Koefisien Gini</td><td class="border border-slate-200 p-2 text-right">0,38</td><td class="border border-slate-200 p-2 text-right">0,43</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        question: "Mengapa laju pertumbuhan ekonomi Negara Nusantara tahun 2025 harus dihitung menggunakan PDB Riil, dan bagaimana kesimpulan Anda mengenai kualitas pembangunan ekonomi negara tersebut pada tahun 2025?",
+        answerKey: "Laju pertumbuhan ekonomi riil = 5,0%. Kualitas pembangunan perlu dievaluasi karena ketimpangan pendapatan melebar (Koefisien Gini naik dari 0,38 ke 0,43).",
+        explanation: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><strong>Alasan Penggunaan PDB Riil:</strong> PDB Nominal naik 12% (dari 2.000 menjadi 2.240 triliun), namun kenaikan tersebut sudah tercampur oleh efek <em>inflasi</em> (kenaikan harga). PDB Riil menghilangkan pengaruh inflasi sehingga mencerminkan kenaikan output barang/jasa yang sesungguhnya.</li>
+            <li><strong>Perhitungan Laju Pertumbuhan Ekonomi Riil 2025:</strong><br/>
+              <code>g = [(1.680 - 1.600) / 1.600] × 100% = (80 / 1.600) × 100% = 5,0%</code>.
+            </li>
+            <li><strong>Evaluasi Kualitas Pembangunan:</strong> Secara kuantitatif ekonomi tumbuh 5% (melampaui pertumbuhan penduduk 2%), namun kenaikan <strong>Koefisien Gini dari 0,38 menjadi 0,43</strong> menunjukkan ketimpangan distribusi pendapatan semakin melebar. Artinya, hasil pertumbuhan ekonomi belum dinikmati secara merata oleh seluruh lapisan masyarakat.</li>
+          </ul>
+        `
+      },
+      {
+        id: "hots_4",
+        level: "Kelas 11 • Kebijakan Moneter dan Fiskal Terpadu",
+        title: "Bauran Kebijakan Menghadapi Stagflasi Harga Pangan dan Energi",
+        stimulus: `
+          <p class="mb-2">Kenaikan harga minyak dunia dan gangguan cuaca ekstrem memicu lonjakan harga bahan pangan dan transportasi (<em>cost-push inflation</em>) hingga inflasi tahunan menyentuh 6,8%, jauh di atas target sasaran bank sentral sebesar 3% ± 1%. Di sisi lain, daya beli masyarakat berpendapatan rendah mulai tertekan.</p>
+        `,
+        question: "Kombinasi instrumen kebijakan moneter dan kebijakan fiskal apakah yang paling tepat diterapkan secara bersamaan untuk meredam inflasi sekaligus menjaga daya beli kelompok rentan?",
+        answerKey: "Bank Sentral menerapkan kebijakan moneter kontraktif (menaikkan suku bunga acuan & menjual surat berharga), sedangkan Pemerintah menerapkan kebijakan fiskal terarah melalui subsidi pangan/bantuan sosial tepat sasaran.",
+        explanation: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><strong>Peran Bank Sentral (Kebijakan Moneter Kontraktif):</strong> Menaikkan suku bunga acuan (<em>BI Rate</em>) dan melakukan Operasi Pasar Terbuka dengan <em>menjual</em> surat berharga negara untuk menyerap kelebihan likuiditas dan menjaga ekspektasi inflasi serta stabilitas nilai tukar rupiah.</li>
+            <li><strong>Peran Pemerintah (Kebijakan Fiskal Selektif/Terarah):</strong> Alih-alih menambah belanja secara umum yang justru memperparah inflasi, pemerintah melakukan realokasi anggaran untuk <em>operasi pasar pangan murah</em>, kelancaran distribusi logistik (menekan sisi penawaran/biaya), serta bantuan langsung tunai sementara bagi rumah tangga miskin.</li>
+          </ul>
+        `
+      },
+      {
+        id: "hots_5",
+        level: "Kelas 12 • Literasi Keuangan & Perpajakan",
+        title: "Analisis Kewajiban Pajak Penghasilan (PPh 21) Karyawan Tetap",
+        stimulus: `
+          <p class="mb-2">Pak Arman adalah seorang manajer di sebuah perusahaan swasta. Ia berstatus menikah dan memiliki 2 orang anak yang seluruhnya menjadi tanggungannya (status K/2). Pada tahun 2025, penghasilan neto Pak Arman setelah dikurangi biaya jabatan dan iuran pensiun adalah sebesar <strong>Rp180.000.000 per tahun</strong>.</p>
+          <p class="text-xs text-slate-600">Ketentuan PTKP: Wajib Pajak pribadi Rp54.000.000; Tambahan menikah Rp4.500.000; Tambahan tiap tanggungan Rp4.500.000 (maks. 3 orang). Tarif PPh UU HPP: s.d. Rp60 juta = 5%; di atas Rp60 juta s.d. Rp250 juta = 15%.</p>
+        `,
+        question: "Hitunglah besarnya PPh Pasal 21 terutang Pak Arman dalam setahun menggunakan tarif progresif yang berlaku!",
+        answerKey: "Rp10.875.000 per tahun.",
+        explanation: `
+          <ol class="list-decimal pl-5 space-y-1 text-sm">
+            <li><strong>Hitung PTKP Status K/2:</strong><br/>
+              WP Pribadi = Rp54.000.000<br/>
+              Status Kawin = Rp4.500.000<br/>
+              2 Tanggungan = 2 × Rp4.500.000 = Rp9.000.000<br/>
+              <strong>Total PTKP = Rp67.500.000</strong>.
+            </li>
+            <li><strong>Hitung Penghasilan Kena Pajak (PKP):</strong><br/>
+              <code>PKP = Penghasilan Neto - PTKP = Rp180.000.000 - Rp67.500.000 = Rp112.500.000</code>.
+            </li>
+            <li><strong>Terapkan Tarif Progresif PPh Pasal 21:</strong><br/>
+              • Lapisan I (5% × Rp60.000.000) = <strong>Rp3.000.000</strong><br/>
+              • Lapisan II (15% × sisa Rp52.500.000) = <strong>Rp7.875.000</strong><br/>
+              • <strong>Total PPh 21 Terutang = Rp3.000.000 + Rp7.875.000 = Rp10.875.000</strong> per tahun (atau Rp906.250/bulan).
+            </li>
+          </ol>
+        `
+      },
+      {
+        id: "hots_6",
+        level: "Kelas 12 • Ekonomi Internasional & Valuta Asing",
+        title: "Strategi Eksportir dan Wisatawan dalam Transaksi Kurs Valuta Asing",
+        stimulus: `
+          <p class="mb-2">Sebuah bank devisa di Jakarta mencantumkan papan kurs valuta asing sebagai berikut:</p>
+          <div class="overflow-x-auto my-2">
+            <table class="w-full text-xs sm:text-sm border border-slate-200">
+              <thead class="bg-slate-100">
+                <tr>
+                  <th class="border border-slate-200 p-2 text-left">Mata Uang</th>
+                  <th class="border border-slate-200 p-2 text-right">Kurs Beli</th>
+                  <th class="border border-slate-200 p-2 text-right">Kurs Jual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="border border-slate-200 p-2">USD (Dolar AS)</td><td class="border border-slate-200 p-2 text-right">Rp15.800</td><td class="border border-slate-200 p-2 text-right">Rp16.000</td></tr>
+                <tr><td class="border border-slate-200 p-2">JPY (Yen Jepang)</td><td class="border border-slate-200 p-2 text-right">Rp105</td><td class="border border-slate-200 p-2 text-right">Rp110</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>PT Kriya Nusantara baru saja menerima pembayaran ekspor furnitur sebesar <strong>USD 12.000</strong> dan langsung menukarkannya ke Rupiah di bank tersebut. Pada hari yang sama, Bu Sinta menukarkan uang Rupiahnya untuk memperoleh <strong>JPY 200.000</strong> sebagai bekal liburan ke Tokyo.</p>
+        `,
+        question: "Berapakah selisih nominal Rupiah yang diterima oleh PT Kriya Nusantara dibandingkan dengan Rupiah yang harus dibayarkan oleh Bu Sinta?",
+        answerKey: "PT Kriya Nusantara menerima Rp189.600.000; Bu Sinta membayar Rp22.000.000; Selisihnya adalah Rp167.600.000.",
+        explanation: `
+          <ol class="list-decimal pl-5 space-y-1.5 text-sm">
+            <li><strong>Transaksi PT Kriya Nusantara (Menukar USD ke Rupiah):</strong><br/>
+              Bank bertindak sebagai pembeli valas dari eksportir, sehingga digunakan <strong>Kurs Beli USD (Rp15.800)</strong>.<br/>
+              <code>Rupiah diterima = USD 12.000 × Rp15.800 = Rp189.600.000</code>.
+            </li>
+            <li><strong>Transaksi Bu Sinta (Membeli JPY menggunakan Rupiah):</strong><br/>
+              Bank bertindak sebagai penjual valas kepada nasabah, sehingga digunakan <strong>Kurs Jual JPY (Rp110)</strong>.<br/>
+              <code>Rupiah dibayarkan = JPY 200.000 × Rp110 = Rp22.000.000</code>.
+            </li>
+            <li><strong>Selisih Nominal:</strong><br/>
+              <code>Rp189.600.000 - Rp22.000.000 = Rp167.600.000</code>.
+            </li>
+          </ol>
+        `
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * BANK SOAL LENGKAP (36 SOAL KUALITAS TINGGI: KELAS 10, 11, 12 + HOTS)
+     * Setiap soal memiliki: id, grade (10/11/12), topic, question, options (array),
+     * correctIndex (0..4), dan explanation.
+     * ============================================================================
+     */
+    const QUESTION_BANK = [
+      // --- KELAS 10 (12 Soal) ---
+      {
+        id: "q01",
+        grade: "10",
+        topic: "Konsep Dasar Ilmu Ekonomi",
+        question: "Inti permasalahan ekonomi yang dihadapi setiap individu maupun negara sehingga memaksa manusia melakukan pilihan rasional adalah...",
+        options: [
+          "Ketidakseimbangan antara kebutuhan manusia yang tidak terbatas dengan alat pemuas kebutuhan yang terbatas",
+          "Tingginya tingkat pengangguran akibat kemajuan teknologi industri",
+          "Ketidakmampuan pemerintah dalam mencetak uang kertas secara massal",
+          "Menurunnya daya beli masyarakat akibat kenaikan harga bahan bakar minyak",
+          "Terjadinya persaingan tidak sehat antarperusahaan multinasional"
+        ],
+        correctIndex: 0,
+        explanation: "Inti masalah ekonomi adalah kelangkaan (scarcity), yaitu kebutuhan manusia yang tidak terbatas berhadapan dengan sumber daya/alat pemuas kebutuhan yang terbatas jumlahnya."
+      },
+      {
+        id: "q02",
+        grade: "10",
+        topic: "Biaya Peluang",
+        question: "Setelah lulus SMA, Dimas memiliki tiga pilihan: bekerja di bengkel dengan gaji Rp2.400.000/bulan, bekerja di minimarket dengan gaji Rp2.700.000/bulan, atau melanjutkan kuliah dengan biaya semester Rp3.000.000. Jika Dimas memilih melanjutkan kuliah, besarnya biaya peluang (opportunity cost) Dimas per bulan adalah...",
+        options: [
+          "Rp2.700.000",
+          "Rp2.400.000",
+          "Rp5.100.000",
+          "Rp3.000.000",
+          "Rp300.000"
+        ],
+        correctIndex: 0,
+        explanation: "Biaya peluang adalah nilai alternatif terbaik yang dikorbankan akibat memilih suatu pilihan. Antara gaji Rp2.400.000 dan Rp2.700.000, alternatif terbaik yang dikorbankan adalah Rp2.700.000/bulan."
+      },
+      {
+        id: "q03",
+        grade: "10",
+        topic: "Pembagian Ilmu Ekonomi",
+        question: "Badan Pusat Statistik (BPS) merilis data bahwa laju inflasi tahunan Indonesia pada bulan lalu tercatat sebesar 2,84% dengan penyumbang utama kelompok makanan dan minuman. Pernyataan tersebut termasuk ke dalam kajian...",
+        options: [
+          "Ilmu ekonomi deskriptif",
+          "Teori ekonomi mikro",
+          "Ilmu ekonomi terapan",
+          "Ilmu ekonomi normatif",
+          "Politik ekonomi"
+        ],
+        correctIndex: 0,
+        explanation: "Ekonomi deskriptif bertugas mengumpulkan dan memaparkan fakta-fakta atau data empiris peristiwa ekonomi sebagaimana adanya tanpa memberikan penilaian atau perumusan teori."
+      },
+      {
+        id: "q04",
+        grade: "10",
+        topic: "Masalah Pokok Ekonomi",
+        question: "Sebuah perusahaan garmen memutuskan untuk mengganti sebagian mesin jahit konvensional dengan mesin otomatis berteknologi tinggi agar kapasitas produksi meningkat dan biaya per unit lebih efisien. Keputusan perusahaan tersebut menjawab masalah pokok ekonomi modern, yaitu...",
+        options: [
+          "How (bagaimana cara memproduksi barang)",
+          "What (barang apa yang akan diproduksi)",
+          "For whom (untuk siapa barang diproduksi)",
+          "When (kapan barang diproduksi)",
+          "Where (di mana barang diproduksi)"
+        ],
+        correctIndex: 0,
+        explanation: "Pemilihan metode, teknik, atau kombinasi faktor produksi (padat karya vs padat modal/mesin otomatis) merupakan penyelesaian masalah pokok ekonomi modern 'How'."
+      },
+      {
+        id: "q05",
+        grade: "10",
+        topic: "Sistem Ekonomi",
+        question: "Dalam suatu negara, pemerintah memberi kebebasan luas kepada pihak swasta untuk memiliki faktor produksi dan berinovasi, namun pemerintah tetap menguasai cabang produksi strategis dan menetapkan regulasi upah minimum serta anti-monopoli. Negara tersebut menganut sistem ekonomi...",
+        options: [
+          "Sistem ekonomi campuran",
+          "Sistem ekonomi komando terpusat",
+          "Sistem ekonomi pasar murni (laissez-faire)",
+          "Sistem ekonomi tradisional",
+          "Sistem ekonomi merkantilis"
+        ],
+        correctIndex: 0,
+        explanation: "Sistem ekonomi campuran memadukan mekanisme pasar (kebebasan swasta) dengan intervensi/regulasi pemerintah untuk mencegah monopoli dan melindungi kesejahteraan publik."
+      },
+      {
+        id: "q06",
+        grade: "10",
+        topic: "Pelaku & Circular Flow Ekonomi",
+        question: "Perhatikan arus kegiatan ekonomi berikut: Rumah Tangga Konsumen (RTK) menyerahkan modal dan keahlian manajerial kepada Rumah Tangga Produsen (RTP). Sebagai balas jasa atas faktor produksi tersebut, RTP memberikan imbalan kepada RTK berupa...",
+        options: [
+          "Bunga modal (interest) dan laba usaha (profit)",
+          "Sewa tanah (rent) dan upah pekerja (wage)",
+          "Pajak langsung dan subsidi pemerintah",
+          "Devisa ekspor dan bea masuk",
+          "Barang konsumsi dan jasa layanan publik"
+        ],
+        correctIndex: 0,
+        explanation: "Balas jasa untuk 4 faktor produksi: Alam -> Sewa (rent), Tenaga Kerja -> Upah (wage), Modal -> Bunga (interest), dan Kewirausahaan -> Laba (profit)."
+      },
+      {
+        id: "q07",
+        grade: "10",
+        topic: "Permintaan dan Penawaran",
+        question: "Apabila harga gula pasir di pasar mengalami kenaikan tajam, sementara harga pemanis buatan (stevia) tetap, maka kurva permintaan terhadap pemanis buatan (stevia) akan mengalami...",
+        options: [
+          "Pergeseran (shifting) ke kanan atas karena merupakan barang substitusi",
+          "Pergeseran (shifting) ke kiri bawah karena merupakan barang komplementer",
+          "Pergerakan (movement) ke atas sepanjang kurva permintaan yang sama",
+          "Pergerakan (movement) ke bawah sepanjang kurva permintaan yang sama",
+          "Tidak mengalami perubahan karena harga stevia tidak berubah"
+        ],
+        correctIndex: 0,
+        explanation: "Gula pasir dan stevia adalah barang substitusi (pengganti). Ketika harga gula naik, permintaan stevia meningkat pada setiap tingkat harga sehingga kurva permintaan stevia bergeser ke kanan."
+      },
+      {
+        id: "q08",
+        grade: "10",
+        topic: "Keseimbangan Pasar",
+        question: "Diketahui fungsi permintaan suatu barang adalah Qd = 120 - 3P dan fungsi penawarannya adalah Qs = -30 + 2P. Harga dan jumlah keseimbangan pasar barang tersebut adalah...",
+        options: [
+          "Pe = 30 dan Qe = 30",
+          "Pe = 25 dan Qe = 45",
+          "Pe = 40 dan Qe = 50",
+          "Pe = 35 dan Qe = 15",
+          "Pe = 30 dan Qe = 60"
+        ],
+        correctIndex: 0,
+        explanation: "Syarat keseimbangan Qd = Qs -> 120 - 3P = -30 + 2P -> 150 = 5P -> Pe = 30. Substitusikan ke Qd: Qe = 120 - 3(30) = 30."
+      },
+      {
+        id: "q09",
+        grade: "10",
+        topic: "Elastisitas Harga",
+        question: "Pada saat harga jeruk Rp20.000/kg jumlah yang diminta sebanyak 100 kg. Ketika harga turun menjadi Rp16.000/kg, jumlah yang diminta naik menjadi 140 kg. Jenis elastisitas permintaan jeruk tersebut adalah...",
+        options: [
+          "Elastis (Ed = 2)",
+          "Inelastis (Ed = 0,5)",
+          "Elastis uniter (Ed = 1)",
+          "Inelastis sempurna (Ed = 0)",
+          "Elastis sempurna (Ed = ∞)"
+        ],
+        correctIndex: 0,
+        explanation: "Ed = (ΔQ / ΔP) × (P / Q) = (40 / 4.000) × (20.000 / 100) = 0,01 × 200 = 2. Karena Ed > 1, permintaannya bersifat elastis."
+      },
+      {
+        id: "q10",
+        grade: "10",
+        topic: "Lembaga Jasa Keuangan",
+        question: "Lembaga negara yang dibentuk berdasarkan UU No. 21 Tahun 2011 dan memiliki wewenang mengatur serta mengawasi kegiatan jasa keuangan di sektor perbankan, pasar modal, maupun perasuransian adalah...",
+        options: [
+          "Otoritas Jasa Keuangan (OJK)",
+          "Lembaga Penjamin Simpanan (LPS)",
+          "Badan Pemeriksa Keuangan (BPK)",
+          "Kementerian Keuangan Republik Indonesia",
+          "Bursa Efek Indonesia (BEI)"
+        ],
+        correctIndex: 0,
+        explanation: "OJK dibentuk berdasarkan UU No. 21 Tahun 2011 untuk menyelenggarakan sistem pengaturan dan pengawasan yang terintegrasi terhadap seluruh kegiatan sektor jasa keuangan."
+      },
+      {
+        id: "q11",
+        grade: "10",
+        topic: "Bank Sentral & Sistem Pembayaran",
+        question: "Perusahaan logistik melakukan transfer dana pembayaran kontrak proyek senilai Rp850.000.000 antarbank secara langsung (real-time) dan berisiko rendah. Sistem pembayaran Bank Indonesia yang paling tepat memfasilitasi transaksi bernilai besar tersebut adalah...",
+        options: [
+          "BI-RTGS (Real Time Gross Settlement)",
+          "QRIS (Quick Response Code Indonesian Standard)",
+          "Uang elektronik berbasis chip",
+          "Kliring warkat cek lokal",
+          "Bilyet giro berjangka"
+        ],
+        correctIndex: 0,
+        explanation: "BI-RTGS adalah sistem transfer dana elektronik yang penyelesaiannya dilakukan per transaksi secara seketika (real-time) dan dikhususkan untuk transaksi bernilai besar (di atas Rp100 juta)."
+      },
+      {
+        id: "q12",
+        grade: "10",
+        topic: "Badan Usaha",
+        question: "Perbedaan mendasar antara BUMN berbentuk Perusahaan Umum (Perum) dengan Perusahaan Perseroan (Persero) terletak pada...",
+        options: [
+          "Modal Perum seluruhnya dimiliki negara dan tidak terbagi atas saham, sedangkan modal Persero terbagi atas saham dengan minimal 51% milik negara",
+          "Perum dipimpin oleh direksi swasta penuh, sedangkan Persero dipimpin oleh menteri secara langsung",
+          "Perum hanya bergerak di bidang perbankan, sedangkan Persero hanya di bidang pertanian",
+          "Perum diperbolehkan menjual sahamnya di Bursa Efek Indonesia, sedangkan Persero dilarang",
+          "Pegawai Perum seluruhnya berstatus PNS, sedangkan pegawai Persero berstatus pekerja lepas"
+        ],
+        correctIndex: 0,
+        explanation: "Sesuai UU BUMN, modal Perum seluruhnya milik negara dan tidak terbagi atas saham (fokus pelayanan publik sekaligus memupuk laba), sedangkan Persero berbentuk PT yang modalnya terbagi atas saham dengan kepemilikan negara minimal 51%."
+      },
+
+      // --- KELAS 11 (12 Soal) ---
+      {
+        id: "q13",
+        grade: "11",
+        topic: "SHU Koperasi",
+        question: "Koperasi Sejahtera memperoleh SHU sebesar Rp30.000.000. Alokasi jasa modal ditetapkan 20% dan jasa usaha 25%. Jika total simpanan koperasi Rp60.000.000 dan total penjualan Rp150.000.000, maka bagian SHU yang diterima Ani yang memiliki simpanan Rp3.000.000 dan berbelanja Rp6.000.000 adalah...",
+        options: [
+          "Rp600.000",
+          "Rp300.000",
+          "Rp450.000",
+          "Rp750.000",
+          "Rp900.000"
+        ],
+        correctIndex: 0,
+        explanation: "Jasa Modal Ani = (3 jt / 60 jt) × (20% × 30 jt) = 0,05 × 6 jt = Rp300.000. Jasa Usaha Ani = (6 jt / 150 jt) × (25% × 30 jt) = 0,04 × 7,5 jt = Rp300.000. Total SHU Ani = Rp300.000 + Rp300.000 = Rp600.000."
+      },
+      {
+        id: "q14",
+        grade: "11",
+        topic: "Pendapatan Nasional",
+        question: "Diketahui data suatu negara (dalam triliun Rp): GDP = 1.500; Pendapatan WNA di dalam negeri = 180; Pendapatan WNI di luar negeri = 110; Penyusutan = 90; Pajak tidak langsung = 75; Subsidi = 25. Besarnya Net National Income (NNI) negara tersebut adalah...",
+        options: [
+          "Rp1.290 triliun",
+          "Rp1.340 triliun",
+          "Rp1.430 triliun",
+          "Rp1.390 triliun",
+          "Rp1.240 triliun"
+        ],
+        correctIndex: 0,
+        explanation: "GNP = 1.500 + 110 - 180 = 1.430. NNP = GNP - Penyusutan = 1.430 - 90 = 1.340. NNI = NNP - Pajak tidak langsung + Subsidi = 1.340 - 75 + 25 = Rp1.290 triliun."
+      },
+      {
+        id: "q15",
+        grade: "11",
+        topic: "Metode Perhitungan Pendapatan Nasional",
+        question: "Data perekonomian negara X (dalam miliar dolar): Konsumsi rumah tangga = 820; Investasi swasta = 310; Belanja pemerintah = 290; Ekspor = 240; Impor = 190; Sewa = 150; Upah = 650. Besarnya pendapatan nasional dengan pendekatan pengeluaran adalah...",
+        options: [
+          "1.470 miliar dolar",
+          "1.850 miliar dolar",
+          "1.420 miliar dolar",
+          "2.270 miliar dolar",
+          "1.370 miliar dolar"
+        ],
+        correctIndex: 0,
+        explanation: "Pendekatan pengeluaran: Y = C + I + G + (X - M) = 820 + 310 + 290 + (240 - 190) = 1.420 + 50 = 1.470 miliar dolar."
+      },
+      {
+        id: "q16",
+        grade: "11",
+        topic: "Distribusi Pendapatan",
+        question: "Berdasarkan laporan evaluasi ekonomi daerah, angka Koefisien Gini Provinsi M mengalami penurunan dari 0,44 menjadi 0,32 dalam tiga tahun terakhir. Perubahan indikator tersebut bermakna bahwa...",
+        options: [
+          "Distribusi pendapatan masyarakat di Provinsi M semakin merata dan kesenjangan menurun",
+          "Tingkat kemiskinan absolut meningkat tajam akibat inflasi daerah",
+          "Pendapatan per kapita masyarakat mengalami penurunan sebesar 12%",
+          "Ketimpangan kekayaan antara kelompok kaya dan miskin semakin melebar",
+          "Pertumbuhan ekonomi daerah mengalami kontraksi negatif"
+        ],
+        correctIndex: 0,
+        explanation: "Koefisien Gini berkisar antara 0 (pemerataan sempurna) hingga 1 (ketimpangan sempurna). Penurunan angka dari 0,44 menjadi 0,32 menandakan pemerataan pendapatan semakin membaik."
+      },
+      {
+        id: "q17",
+        grade: "11",
+        topic: "Pertumbuhan Ekonomi",
+        question: "PDB Riil suatu negara pada tahun 2024 adalah sebesar Rp4.000 triliun dan meningkat menjadi Rp4.220 triliun pada tahun 2025. Laju pertumbuhan ekonomi negara tersebut pada tahun 2025 adalah...",
+        options: [
+          "5,5%",
+          "5,2%",
+          "4,8%",
+          "6,0%",
+          "2,2%"
+        ],
+        correctIndex: 0,
+        explanation: "Laju pertumbuhan ekonomi = [(4.220 - 4.000) / 4.000] × 100% = (220 / 4.000) × 100% = 5,5%."
+      },
+      {
+        id: "q18",
+        grade: "11",
+        topic: "Teori Pertumbuhan Ekonomi",
+        question: "Menurut teori pertumbuhan ekonomi yang dikemukakan oleh Joseph Schumpeter, faktor utama yang menggerakkan pertumbuhan ekonomi suatu negara adalah...",
+        options: [
+          "Peran wirausahawan (entrepreneur) yang menciptakan inovasi dan terobosan baru",
+          "Pertambahan jumlah penduduk dan luas lahan pertanian yang subur",
+          "Peningkatan pengeluaran konsumsi mewah masyarakat pada tahap akhir pembangunan",
+          "Dominasi penuh negara dalam mengatur seluruh rencana produksi lima tahunan",
+          "Akumulasi tabungan wajib yang dikumpulkan melalui pajak ekspor"
+        ],
+        correctIndex: 0,
+        explanation: "Joseph Schumpeter menekankan bahwa pertumbuhan ekonomi didorong oleh para wirausahawan (innovator/entrepreneur) yang menciptakan inovasi produk, metode produksi, maupun pasar baru."
+      },
+      {
+        id: "q19",
+        grade: "11",
+        topic: "Ketenagakerjaan",
+        question: "Peralihan sistem transaksi tol dari pembayaran tunai menjadi kartu uang elektronik otomatis menyebabkan banyak petugas penjaga gerbang tol kehilangan pekerjaannya karena tidak memiliki keterampilan teknis pemeliharaan sistem digital. Jenis pengangguran yang terjadi adalah...",
+        options: [
+          "Pengangguran struktural",
+          "Pengangguran friksional",
+          "Pengangguran musiman",
+          "Pengangguran siklikal",
+          "Pengangguran terselubung"
+        ],
+        correctIndex: 0,
+        explanation: "Pengangguran struktural terjadi akibat perubahan struktur ekonomi atau teknologi (otomatisasi) sehingga keterampilan tenaga kerja lama tidak lagi sesuai dengan kebutuhan pasar kerja baru."
+      },
+      {
+        id: "q20",
+        grade: "11",
+        topic: "Ketenagakerjaan",
+        question: "Diketahui di Kota X jumlah penduduk usia kerja sebanyak 800.000 jiwa. Dari jumlah tersebut, 540.000 jiwa bekerja, 60.000 jiwa sedang aktif mencari pekerjaan, dan sisanya bersekolah atau mengurus rumah tangga. Besarnya Tingkat Partisipasi Angkatan Kerja (TPAK) Kota X adalah...",
+        options: [
+          "75%",
+          "67,5%",
+          "10%",
+          "80%",
+          "60%"
+        ],
+        correctIndex: 0,
+        explanation: "Angkatan Kerja = Bekerja + Menganggur = 540.000 + 60.000 = 600.000 jiwa. TPAK = (Angkatan Kerja / Penduduk Usia Kerja) × 100% = (600.000 / 800.000) × 100% = 75%."
+      },
+      {
+        id: "q21",
+        grade: "11",
+        topic: "Indeks Harga & Inflasi",
+        question: "Jika Indeks Harga Konsumen (IHK) pada tahun 2024 tercatat sebesar 112,50 dan pada tahun 2025 meningkat menjadi 117,00, maka laju inflasi pada tahun 2025 berdasarkan IHK tersebut adalah...",
+        options: [
+          "4,0%",
+          "4,5%",
+          "3,85%",
+          "5,0%",
+          "17,0%"
+        ],
+        correctIndex: 0,
+        explanation: "Laju Inflasi = [(IHK_2025 - IHK_2024) / IHK_2024] × 100% = [(117,00 - 112,50) / 112,50] × 100% = (4,50 / 112,50) × 100% = 4,0%."
+      },
+      {
+        id: "q22",
+        grade: "11",
+        topic: "Kebijakan Moneter",
+        question: "Ketika perekonomian mengalami tekanan inflasi yang tinggi akibat jumlah uang beredar terlalu banyak di masyarakat, langkah kebijakan moneter kontraktif yang tepat dilakukan oleh Bank Indonesia adalah...",
+        options: [
+          "Menjual Sertifikat Bank Indonesia (SBI) dan menaikkan suku bunga acuan (BI Rate)",
+          "Membeli kembali surat berharga pemerintah dan menurunkan Giro Wajib Minimum (GWM)",
+          "Menurunkan tarif pajak penghasilan dan menambah belanja bantuan sosial",
+          "Melonggarkan syarat pemberian kredit kendaraan bermotor dan properti",
+          "Mencetak uang baru untuk membiayai defisit anggaran pemerintah"
+        ],
+        correctIndex: 0,
+        explanation: "Untuk meredam inflasi, Bank Indonesia menerapkan kebijakan uang ketat (tight money policy) dengan menjual SBI (menyerap likuiditas), menaikkan suku bunga acuan, dan menaikkan GWM."
+      },
+      {
+        id: "q23",
+        grade: "11",
+        topic: "Kebijakan Fiskal",
+        question: "Pada masa resesi ekonomi yang ditandai dengan melemahnya daya beli masyarakat dan meningkatnya angka PHK, kebijakan fiskal ekspansif yang dapat ditempuh pemerintah adalah...",
+        options: [
+          "Menurunkan tarif pajak dan meningkatkan belanja proyek infrastruktur padat karya",
+          "Menaikkan tarif PPN dan memangkas anggaran subsidi energi",
+          "Menaikkan rasio cadangan wajib minimum perbankan umum",
+          "Menjual surat utang negara kepada bank sentral untuk mengurangi uang beredar",
+          "Menetapkan kebijakan anggaran surplus dengan menahan belanja modal"
+        ],
+        correctIndex: 0,
+        explanation: "Kebijakan fiskal ekspansif bertujuan mendorong permintaan agregat dan penciptaan lapangan kerja melalui penurunan pajak serta peningkatan belanja pemerintah (G)."
+      },
+      {
+        id: "q24",
+        grade: "11",
+        topic: "Kerjasama Internasional",
+        question: "Organisasi ekonomi internasional yang berperan memberikan pinjaman jangka panjang berbunga rendah kepada negara-negara berkembang untuk membiayai proyek pembangunan infrastruktur, pendidikan, dan pengentasan kemiskinan adalah...",
+        options: [
+          "World Bank (Bank Dunia)",
+          "World Trade Organization (WTO)",
+          "International Labour Organization (ILO)",
+          "Organization of the Petroleum Exporting Countries (OPEC)",
+          "Asia-Pacific Economic Cooperation (APEC)"
+        ],
+        correctIndex: 0,
+        explanation: "World Bank (khususnya IBRD dan IDA) berfokus memberikan pembiayaan jangka panjang serta bantuan teknis bagi pembangunan ekonomi dan pengurangan kemiskinan di negara berkembang."
+      },
+
+      // --- KELAS 12 (12 Soal) ---
+      {
+        id: "q25",
+        grade: "12",
+        topic: "Persamaan Dasar Akuntansi",
+        question: "Bengkel Maju Jaya membeli perlengkapan bengkel senilai Rp4.500.000 dengan cara membayar tunai Rp1.500.000 dan sisanya akan dilunasi bulan depan. Pengaruh transaksi tersebut terhadap persamaan dasar akuntansi adalah...",
+        options: [
+          "Perlengkapan (+) Rp4.500.000; Kas (-) Rp1.500.000; Utang Usaha (+) Rp3.000.000",
+          "Perlengkapan (+) Rp4.500.000; Kas (-) Rp4.500.000; Ekuitas (+) Rp3.000.000",
+          "Peralatan (+) Rp4.500.000; Utang Usaha (+) Rp4.500.000",
+          "Perlengkapan (+) Rp1.500.000; Kas (-) Rp1.500.000; Piutang (+) Rp3.000.000",
+          "Kas (-) Rp1.500.000; Beban Perlengkapan (+) Rp3.000.000; Utang (+) Rp3.000.000"
+        ],
+        correctIndex: 0,
+        explanation: "Aset Perlengkapan bertambah Rp4.500.000, Aset Kas berkurang Rp1.500.000 (kenaikan bersih Aset = Rp3.000.000), yang diimbangi oleh kenaikan Liabilitas (Utang Usaha) sebesar Rp3.000.000."
+      },
+      {
+        id: "q26",
+        grade: "12",
+        topic: "Laporan Keuangan",
+        question: "Pada akhir periode akuntansi, Salon Cantika memiliki data berikut: Ekuitas awal Rp45.000.000; Pendapatan jasa Rp28.000.000; Beban gaji Rp9.000.000; Beban sewa Rp4.000.000; dan Prive pemilik Rp2.500.000. Besarnya Ekuitas akhir Salon Cantika adalah...",
+        options: [
+          "Rp57.500.000",
+          "Rp60.000.000",
+          "Rp62.500.000",
+          "Rp55.000.000",
+          "Rp42.500.000"
+        ],
+        correctIndex: 0,
+        explanation: "Laba Bersih = Pendapatan - Total Beban = 28.000.000 - (9.000.000 + 4.000.000) = Rp15.000.000. Ekuitas Akhir = Ekuitas Awal + Laba Bersih - Prive = 45.000.000 + 15.000.000 - 2.500.000 = Rp57.500.000."
+      },
+      {
+        id: "q27",
+        grade: "12",
+        topic: "Persamaan Dasar Akuntansi",
+        question: "Perusahaan jasa mengirim faktur tagihan kepada pelanggan atas pekerjaan desain interior yang telah selesai dikerjakan senilai Rp7.000.000, yang pembayarannya baru akan diterima dua minggu kemudian. Pencatatan yang benar dalam persamaan dasar akuntansi adalah...",
+        options: [
+          "Piutang Usaha bertambah Rp7.000.000 dan Ekuitas bertambah Rp7.000.000",
+          "Kas bertambah Rp7.000.000 dan Ekuitas bertambah Rp7.000.000",
+          "Piutang Usaha bertambah Rp7.000.000 dan Utang Usaha bertambah Rp7.000.000",
+          "Kas bertambah Rp7.000.000 dan Piutang Usaha berkurang Rp7.000.000",
+          "Tidak dicatat hingga uang tunai diterima oleh kasir perusahaan"
+        ],
+        correctIndex: 0,
+        explanation: "Berdasarkan basis akrual, pendapatan diakui saat jasa selesai diserahkan. Karena belum dibayar tunai, timbul hak tagih berupa Piutang Usaha (+) Rp7.000.000 dan Ekuitas (+) Rp7.000.000."
+      },
+      {
+        id: "q28",
+        grade: "12",
+        topic: "APBN dan APBD",
+        question: "Pemerintah mengalokasikan dana APBN untuk membangun jaringan irigasi pertanian dan jalan tol trans-pulau guna mengurangi biaya logistik serta menciptakan lapangan kerja baru. Kebijakan ini mencerminkan pelaksanaan fungsi APBN, yaitu fungsi...",
+        options: [
+          "Alokasi",
+          "Otorisasi",
+          "Pengawasan",
+          "Distribusi",
+          "Regulasi"
+        ],
+        correctIndex: 0,
+        explanation: "Fungsi alokasi berarti anggaran negara harus diarahkan untuk mengurangi pengangguran dan pemborosan sumber daya, serta meningkatkan efisiensi dan efektivitas perekonomian (seperti infrastruktur publik)."
+      },
+      {
+        id: "q29",
+        grade: "12",
+        topic: "APBN dan APBD",
+        question: "Dana yang bersumber dari pendapatan APBN yang dialokasikan kepada daerah tertentu dengan tujuan untuk membantu mendanai kegiatan khusus yang merupakan urusan daerah dan sesuai dengan prioritas nasional (seperti pembangunan gedung sekolah dan puskesmas) disebut...",
+        options: [
+          "Dana Alokasi Khusus (DAK)",
+          "Dana Alokasi Umum (DAU)",
+          "Dana Bagi Hasil (DBH)",
+          "Pendapatan Asli Daerah (PAD)",
+          "Penerimaan Negara Bukan Pajak (PNBP)"
+        ],
+        correctIndex: 0,
+        explanation: "Dana Alokasi Khusus (DAK) dialokasikan ke daerah tertentu untuk mendanai kegiatan khusus yang menjadi urusan daerah dan selaras dengan prioritas nasional (seperti fisik pendidikan dan kesehatan)."
+      },
+      {
+        id: "q30",
+        grade: "12",
+        topic: "APBN dan APBD",
+        question: "Apabila RAPBN yang diajukan oleh Pemerintah kepada DPR tidak disetujui dalam sidang paripurna, maka berdasarkan ketentuan konstitusi dan UU Keuangan Negara, pemerintah...",
+        options: [
+          "Menggunakan APBN tahun anggaran yang lalu sebagai dasar pelaksanaan anggaran",
+          "Membubarkan kabinet dan menunda seluruh gaji pegawai negeri selama satu tahun",
+          "Menerbitkan peraturan menteri untuk menaikkan tarif pajak sebesar dua kali lipat",
+          "Menghentikan seluruh pelayanan publik sampai DPR menyetujui rancangan baru",
+          "Meminjam dana darurat sepenuhnya dari lembaga keuangan swasta asing"
+        ],
+        correctIndex: 0,
+        explanation: "Sesuai Pasal 23 ayat (3) UUD 1945, apabila DPR tidak menyetujui RAPBN yang diusulkan Presiden, Pemerintah menjalankan APBN tahun yang lalu."
+      },
+      {
+        id: "q31",
+        grade: "12",
+        topic: "Perpajakan",
+        question: "Untuk melindungi kesehatan masyarakat sekaligus menekan konsumsi minuman beralkohol dan produk tembakau, pemerintah mengenakan tarif cukai dan pajak yang tinggi atas barang-barang tersebut. Kebijakan ini menunjukkan penerapan fungsi pajak, yaitu...",
+        options: [
+          "Fungsi mengatur (regulerend)",
+          "Fungsi anggaran (budgetair)",
+          "Fungsi stabilitas moneter",
+          "Fungsi pemerataan pendapatan",
+          "Fungsi otorisasi daerah"
+        ],
+        correctIndex: 0,
+        explanation: "Fungsi regulerend (mengatur) berarti pajak digunakan sebagai instrumen kebijakan pemerintah untuk mencapai tujuan tertentu di bidang sosial dan ekonomi, seperti membatasi konsumsi barang berbahaya."
+      },
+      {
+        id: "q32",
+        grade: "12",
+        topic: "Perhitungan PBB",
+        question: "Pak Hendra memiliki tanah seluas 200 m² dengan nilai jual Rp1.500.000/m² dan bangunan seluas 100 m² dengan nilai jual Rp2.000.000/m². Jika NJOPTKP di daerah tersebut Rp12.000.000 dan tarif PBB-P2 ditetapkan sebesar 0,1%, maka PBB terutang Pak Hendra adalah...",
+        options: [
+          "Rp488.000",
+          "Rp500.000",
+          "Rp498.000",
+          "Rp388.000",
+          "Rp512.000"
+        ],
+        correctIndex: 0,
+        explanation: "NJOP Tanah = 200 × 1.500.000 = Rp300.000.000. NJOP Bangunan = 100 × 2.000.000 = Rp200.000.000. Total NJOP = Rp500.000.000. NJOPKP = 500.000.000 - 12.000.000 = Rp488.000.000. PBB = 0,1% × Rp488.000.000 = Rp488.000."
+      },
+      {
+        id: "q33",
+        grade: "12",
+        topic: "Perhitungan PPh 21",
+        question: "Bu Rina berstatus belum menikah dan tidak memiliki tanggungan (TK/0) dengan PTKP Rp54.000.000. Pada tahun 2025 penghasilan neto Bu Rina adalah Rp104.000.000. Dengan tarif PPh lapisan pertama 5% (untuk PKP s.d. Rp60 juta), besarnya PPh Pasal 21 terutang Bu Rina dalam setahun adalah...",
+        options: [
+          "Rp2.500.000",
+          "Rp5.200.000",
+          "Rp2.700.000",
+          "Rp5.000.000",
+          "Rp1.500.000"
+        ],
+        correctIndex: 0,
+        explanation: "PKP = Penghasilan Neto - PTKP = Rp104.000.000 - Rp54.000.000 = Rp50.000.000. Karena masih di bawah Rp60 juta, seluruhnya dikenakan tarif 5%: 5% × Rp50.000.000 = Rp2.500.000."
+      },
+      {
+        id: "q34",
+        grade: "12",
+        topic: "Teori Perdagangan Internasional",
+        question: "Dalam satu hari kerja, Negara A mampu menghasilkan 20 unit kain atau 10 unit beras, sedangkan Negara B mampu menghasilkan 12 unit kain atau 12 unit beras. Berdasarkan teori keunggulan komparatif David Ricardo, spesialisasi yang paling menguntungkan adalah...",
+        options: [
+          "Negara A berspesialisasi memproduksi kain dan Negara B berspesialisasi memproduksi beras",
+          "Negara A berspesialisasi memproduksi beras dan Negara B berspesialisasi memproduksi kain",
+          "Negara A memproduksi kedua barang karena unggul mutlak pada kain maupun beras",
+          "Negara B tidak perlu berdagang karena produktivitas berasnya sama dengan kain",
+          "Kedua negara sebaiknya menghentikan ekspor dan hanya memenuhi pasar domestik"
+        ],
+        correctIndex: 0,
+        explanation: "Biaya peluang 1 kain di Negara A = 10/20 = 0,5 beras (lebih murah dari Negara B = 12/12 = 1 beras). Sebaliknya, biaya peluang 1 beras di Negara B = 1 kain (lebih murah dari Negara A = 2 kain). Jadi A spesialisasi kain, B spesialisasi beras."
+      },
+      {
+        id: "q35",
+        grade: "12",
+        topic: "Kebijakan Perdagangan Internasional",
+        question: "Untuk melindungi petani bawang putih dalam negeri dari serbuan impor murah, pemerintah membatasi jumlah maksimal bawang putih yang boleh diimpor ke Indonesia hanya sebanyak 100.000 ton per tahun. Kebijakan perdagangan internasional ini dinamakan...",
+        options: [
+          "Kuota impor",
+          "Tarif bea masuk",
+          "Politik dumping",
+          "Subsidi ekspor",
+          "Devaluasi mata uang"
+        ],
+        correctIndex: 0,
+        explanation: "Kuota impor adalah pembatasan jumlah fisik (kuantitas) maksimal barang tertentu yang diizinkan masuk ke dalam suatu negara dalam periode tertentu."
+      },
+      {
+        id: "q36",
+        grade: "12",
+        topic: "Kurs Valuta Asing",
+        question: "Seorang mahasiswa Indonesia akan berangkat pertukaran pelajar ke Singapura dan membutuhkan uang tunai sebesar SGD 1.500. Jika kurs beli bank adalah Rp11.600/SGD dan kurs jual bank adalah Rp11.800/SGD, maka uang Rupiah yang harus disiapkan mahasiswa tersebut adalah...",
+        options: [
+          "Rp17.700.000",
+          "Rp17.400.000",
+          "Rp17.550.000",
+          "Rp18.000.000",
+          "Rp17.100.000"
+        ],
+        correctIndex: 0,
+        explanation: "Mahasiswa membeli SGD dari bank (bank menjual SGD), sehingga digunakan Kurs Jual (Rp11.800). Rupiah yang dibutuhkan = 1.500 × Rp11.800 = Rp17.700.000."
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
+     * ============================================================================
+     */
+    const STORAGE_KEY = "ruang_belajar_ekonomi_progress_v1";
+
+    const defaultProgress = {
+      completedTopics: [], // Array of topic IDs, e.g. ["k10_t1", "k11_t2"]
+      quizHistory: [],     // Array of { date, scopeLabel, total, correct, score }
+      wrongQuestionIds: [] // Array of question IDs yang dijawab salah pada evaluasi terakhir
+    };
+
+    let appState = {
+      currentTab: "beranda",
+      selectedTopic: {
+        kelas10: "k10_t1",
+        kelas11: "k11_t1",
+        kelas12: "k12_t1"
+      },
+      // State Kuis / Evaluasi
+      quizMode: "setup", // "setup" | "active" | "result"
+      quizConfig: {
+        scope: "all",    // "all" | "10" | "11" | "12"
+        count: 10
+      },
+      activeQuiz: {
+        questions: [],   // Soal dengan opsi sudah diacak
+        currentIndex: 0,
+        userAnswers: {}, // { questionIndex: selectedOptionIndex }
+        scopeLabel: ""
+      },
+      lastQuizResult: null
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultProgress };
+        const parsed = JSON.parse(raw);
+        return {
+          completedTopics: Array.isArray(parsed.completedTopics) ? parsed.completedTopics : [],
+          quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
+          wrongQuestionIds: Array.isArray(parsed.wrongQuestionIds) ? parsed.wrongQuestionIds : []
+        };
+      } catch (e) {
+        return { ...defaultProgress };
+      }
+    }
+
+    function saveProgress(progress) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {
+        showToast("Gagal menyimpan ke penyimpanan lokal perangkat.", "error");
+      }
+      updateHeaderProgress();
+    }
+
+    let userProgress = loadProgress();
+
+    /**
+     * ============================================================================
+     * UTILITAS UI: TOAST & MODAL KONFIRMASI (TANPA alert/confirm)
+     * ============================================================================
+     */
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const bgClass = type === "success"
+        ? "bg-slate-900 text-white border-emerald-500"
+        : type === "warning"
+        ? "bg-amber-950 text-amber-50 border-amber-500"
+        : "bg-rose-950 text-rose-50 border-rose-500";
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl border-l-4 text-xs sm:text-sm font-medium animate-fade-in ${bgClass}`;
+      toast.innerHTML = `
+        <span class="shrink-0">${type === "success" ? "✅" : type === "warning" ? "⚠️" : "❌"}</span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.25s ease";
+        setTimeout(() => toast.remove(), 250);
+      }, 3000);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById("confirm-modal");
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      const cancelBtn = document.getElementById("confirm-cancel-btn");
+      const okBtn = document.getElementById("confirm-ok-btn");
+
+      const close = () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      };
+
+      cancelBtn.onclick = close;
+      okBtn.onclick = () => {
+        close();
+        onConfirm();
+      };
+    }
+
+    function confirmResetProgress() {
+      openConfirmModal(
+        "Reset Progress Belajar?",
+        "Semua tanda selesai materi, riwayat nilai evaluasi, dan daftar soal salah di perangkat ini akan dihapus. Lanjutkan?",
+        () => {
+          userProgress = { ...defaultProgress };
+          saveProgress(userProgress);
+          appState.quizMode = "setup";
+          appState.lastQuizResult = null;
+          renderCurrentView();
+          showToast("Progress belajar berhasil direset ke awal.", "warning");
+        }
+      );
+    }
+
+    /**
+     * ============================================================================
+     * HELPER STATISTIK PROGRESS & FISHER-YATES SHUFFLE
+     * ============================================================================
+     */
+    function getTotalTopicsCount() {
+      return (
+        MATERIALS_DATA.kelas10.topics.length +
+        MATERIALS_DATA.kelas11.topics.length +
+        MATERIALS_DATA.kelas12.topics.length
+      );
+    }
+
+    function getGradeStats(gradeKey) {
+      const topics = MATERIALS_DATA[gradeKey].topics;
+      const done = topics.filter(t => userProgress.completedTopics.includes(t.id)).length;
+      const total = topics.length;
+      const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+      return { done, total, percent };
+    }
+
+    function updateHeaderProgress() {
+      const totalTopics = getTotalTopicsCount();
+      const doneCount = userProgress.completedTopics.length;
+      const percent = totalTopics > 0 ? Math.round((doneCount / totalTopics) * 100) : 0;
+
+      const textEl = document.getElementById("header-progress-text");
+      const badgeEl = document.getElementById("header-progress-badge");
+      if (textEl) textEl.textContent = `${doneCount} / ${totalTopics} Topik (${percent}%)`;
+      if (badgeEl) badgeEl.textContent = `${percent}%`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * ============================================================================
+     * NAVIGASI UTAMA
+     * ============================================================================
+     */
+    function navigateTo(tab) {
+      appState.currentTab = tab;
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        if (btn.dataset.nav === tab) {
+          btn.classList.add("nav-pill-active");
+          btn.classList.remove("text-slate-600", "hover:bg-slate-100");
+        } else {
+          btn.classList.remove("nav-pill-active");
+          btn.classList.add("text-slate-600", "hover:bg-slate-100");
+        }
+      });
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCurrentView() {
+      const container = document.getElementById("app-content");
+      switch (appState.currentTab) {
+        case "beranda":
+          container.innerHTML = renderHomeView();
+          break;
+        case "kelas10":
+          container.innerHTML = renderMaterialView("kelas10");
+          break;
+        case "kelas11":
+          container.innerHTML = renderMaterialView("kelas11");
+          break;
+        case "kelas12":
+          container.innerHTML = renderMaterialView("kelas12");
+          break;
+        case "hots":
+          container.innerHTML = renderHotsView();
+          break;
+        case "kuis":
+          container.innerHTML = renderQuizView();
+          break;
+        default:
+          container.innerHTML = renderHomeView();
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 1. TAMPILAN BERANDA & DASHBOARD PROGRESS
+     * ============================================================================
+     */
+    function renderHomeView() {
+      const s10 = getGradeStats("kelas10");
+      const s11 = getGradeStats("kelas11");
+      const s12 = getGradeStats("kelas12");
+      const totalTopics = getTotalTopicsCount();
+      const totalDone = userProgress.completedTopics.length;
+      const overallPercent = Math.round((totalDone / totalTopics) * 100);
+
+      const history = userProgress.quizHistory;
+      const bestScore = history.length > 0 ? Math.max(...history.map(h => h.score)) : null;
+      const lastScore = history.length > 0 ? history[history.length - 1].score : null;
+      const wrongCount = userProgress.wrongQuestionIds.length;
+
+      return `
+        <div class="space-y-8 animate-fade-in">
+          <!-- Hero Banner -->
+          <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-emerald-900 text-white p-6 sm:p-10 shadow-xl">
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-8 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+                  <span>📱 Economy Pocket Learning</span>
+                  <span>•</span>
+                  <span>SMA Kelas 10, 11 & 12</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                  Kuasai Konsep Ekonomi & Akuntansi SMA Kapan Saja, Di Mana Saja.
+                </h2>
+                <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+                  Belajar mandiri terstruktur mulai dari dasar ilmu ekonomi, ekonomi makro, hingga persamaan dasar akuntansi & perpajakan. Dilengkapi studi kasus literasi HOTS dan bank soal acak dengan pembahasan otomatis.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button onclick="navigateTo('kelas10')" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-950/40">
+                    Mulai Belajar Materi →
+                  </button>
+                  <button onclick="navigateTo('kuis')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition">
+                    Latihan Bank Soal (${QUESTION_BANK.length} Soal)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kartu Ringkasan Progress Keseluruhan -->
+              <div class="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Progress Belajar Kamu</span>
+                  <span class="text-2xl font-extrabold text-amber-300">${overallPercent}%</span>
+                </div>
+                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-emerald-400 to-amber-300 rounded-full transition-all duration-500" style="width: ${overallPercent}%"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-1 text-xs">
+                  <div class="bg-slate-900/50 rounded-xl p-3 border border-white/10">
+                    <p class="text-slate-400">Materi Selesai</p>
+                    <p class="text-base font-bold text-white mt-0.5">${totalDone} / ${totalTopics} Bab</p>
+                  </div>
+                  <div class="bg-slate-900/50 rounded-xl p-3 border border-white/10">
+                    <p class="text-slate-400">Nilai Tertinggi</p>
+                    <p class="text-base font-bold text-amber-300 mt-0.5">${bestScore !== null ? bestScore + ' / 100' : 'Belum Ada'}</p>
+                  </div>
+                </div>
+                ${wrongCount > 0 ? `
+                  <button onclick="startWrongRetryQuiz()" class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-2 shadow">
+                    <span>🔁</span> Ulangi ${wrongCount} Soal yang Masih Salah
+                  </button>
+                ` : `
+                  <p class="text-[11px] text-emerald-200/80 text-center">Semua progres tersimpan otomatis di perangkat ini.</p>
+                `}
+              </div>
+            </div>
+          </section>
+
+          <!-- Kartu Progress Per Jenjang Kelas -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Pilih Jenjang Materi Belajar</h3>
+                <p class="text-xs sm:text-sm text-slate-500">Tandai setiap bab sebagai selesai setelah kamu memahaminya.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- Kelas 10 -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Kelas 10 SMA</span>
+                    <span class="text-xs font-bold text-emerald-700">${s10.done}/${s10.total} Selesai</span>
+                  </div>
+                  <h4 class="text-lg font-bold text-slate-900 mb-1.5">Dasar Ilmu Ekonomi & Pasar</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                    Kelangkaan & biaya peluang, sistem ekonomi, pelaku ekonomi, permintaan-penawaran, OJK, bank sentral, sistem pembayaran, hingga badan usaha.
+                  </p>
+                </div>
+                <div class="space-y-3">
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-600 rounded-full" style="width: ${s10.percent}%"></div>
+                  </div>
+                  <button onclick="navigateTo('kelas10')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+                    Buka Materi Kelas 10 (${s10.percent}%)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kelas 11 -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">Kelas 11 SMA</span>
+                    <span class="text-xs font-bold text-blue-700">${s11.done}/${s11.total} Selesai</span>
+                  </div>
+                  <h4 class="text-lg font-bold text-slate-900 mb-1.5">Ekonomi Makro & Kebijakan</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                    SHU koperasi, pendapatan nasional & Gini ratio, pertumbuhan ekonomi, ketenagakerjaan, inflasi, kebijakan moneter-fiskal, dan kerjasama internasional.
+                  </p>
+                </div>
+                <div class="space-y-3">
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-blue-600 rounded-full" style="width: ${s11.percent}%"></div>
+                  </div>
+                  <button onclick="navigateTo('kelas11')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-blue-700 text-white font-semibold text-sm transition">
+                    Buka Materi Kelas 11 (${s11.percent}%)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kelas 12 -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Kelas 12 SMA</span>
+                    <span class="text-xs font-bold text-amber-700">${s12.done}/${s12.total} Selesai</span>
+                  </div>
+                  <h4 class="text-lg font-bold text-slate-900 mb-1.5">Akuntansi, Fiskal & Global</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                    Persamaan dasar akuntansi & laporan keuangan, APBN dan APBD, perpajakan (PPh 21, PBB, PPN), serta perdagangan & kurs valuta asing.
+                  </p>
+                </div>
+                <div class="space-y-3">
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-amber-500 rounded-full" style="width: ${s12.percent}%"></div>
+                  </div>
+                  <button onclick="navigateTo('kelas12')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-amber-600 text-white font-semibold text-sm transition">
+                    Buka Materi Kelas 12 (${s12.percent}%)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Fitur Unggulan & Riwayat Evaluasi -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                <span>🧠</span> Latihan Literasi HOTS & Studi Kasus
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                Asah kemampuan bernalar kritis (Level Kognitif C4–C6) melalui ${HOTS_EXAMPLES.length} studi kasus ekonomi nyata lengkap dengan data tabel, analisis perhitungan, dan pembahasan langkah demi langkah.
+              </p>
+              <button onclick="navigateTo('hots')" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm transition">
+                Pelajari Contoh Soal Literasi HOTS →
+              </button>
+            </div>
+
+            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                  <span>📊</span> Riwayat Evaluasi Terakhir
+                </h3>
+                ${lastScore !== null ? `<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Terakhir: ${lastScore}</span>` : ""}
+              </div>
+              ${history.length === 0 ? `
+                <p class="text-xs sm:text-sm text-slate-500 mb-4">Kamu belum mengerjakan evaluasi bank soal. Mulai simulasi ujian dengan pilihan 10, 20, atau 30 soal acak.</p>
+                <button onclick="navigateTo('kuis')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition">
+                  Mulai Evaluasi Sekarang →
+                </button>
+              ` : `
+                <div class="space-y-2 max-h-40 overflow-y-auto custom-scrollbar pr-1">
+                  ${[...history].reverse().slice(0, 5).map(item => `
+                    <div class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                      <div>
+                        <span class="font-bold text-slate-800">${item.scopeLabel}</span>
+                        <span class="text-slate-500 ml-1">(${item.correct}/${item.total} benar)</span>
+                        <p class="text-[11px] text-slate-400">${item.date}</p>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-lg font-extrabold ${item.score >= 75 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                        Nilai: ${item.score}
+                      </span>
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 2. TAMPILAN MATERI PEMBELAJARAN MANDIRI (KELAS 10, 11, 12)
+     * ============================================================================
+     */
+    function selectTopic(gradeKey, topicId) {
+      appState.selectedTopic[gradeKey] = topicId;
+      renderCurrentView();
+    }
+
+    function toggleTopicComplete(topicId) {
+      const idx = userProgress.completedTopics.indexOf(topicId);
+      if (idx === -1) {
+        userProgress.completedTopics.push(topicId);
+        showToast("Bab ditandai selesai dipelajari!", "success");
+      } else {
+        userProgress.completedTopics.splice(idx, 1);
+        showToast("Tanda selesai dibatalkan.", "warning");
+      }
+      saveProgress(userProgress);
+      renderCurrentView();
+    }
+
+    function renderMaterialView(gradeKey) {
+      const gradeData = MATERIALS_DATA[gradeKey];
+      const stats = getGradeStats(gradeKey);
+      const activeTopicId = appState.selectedTopic[gradeKey] || gradeData.topics[0].id;
+      const activeIndex = gradeData.topics.findIndex(t => t.id === activeTopicId);
+      const topic = gradeData.topics[activeIndex >= 0 ? activeIndex : 0];
+      const isCompleted = userProgress.completedTopics.includes(topic.id);
+
+      const prevTopic = activeIndex > 0 ? gradeData.topics[activeIndex - 1] : null;
+      const nextTopic = activeIndex < gradeData.topics.length - 1 ? gradeData.topics[activeIndex + 1] : null;
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <!-- Header Kelas -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${gradeData.title}</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">${gradeData.subtitle}</p>
+            </div>
+            <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 min-w-[190px]">
+              <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-600">Progress Kelas</span>
+                <span class="text-emerald-700">${stats.done}/${stats.total} (${stats.percent}%)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-600 rounded-full transition-all" style="width: ${stats.percent}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid Daftar Bab & Isi Materi -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Sidebar Daftar Bab -->
+            <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 px-2 pb-1">Daftar Materi (${gradeData.topics.length} Bab)</p>
+              ${gradeData.topics.map(item => {
+                const active = item.id === topic.id;
+                const done = userProgress.completedTopics.includes(item.id);
+                return `
+                  <button onclick="selectTopic('${gradeKey}', '${item.id}')" class="w-full text-left p-3 rounded-xl border transition flex items-start justify-between gap-2.5 ${active ? 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm' : 'bg-white border-slate-100 hover:bg-slate-50 text-slate-700'}">
+                    <div>
+                      <span class="text-[11px] font-bold uppercase ${active ? 'text-emerald-700' : 'text-slate-400'}">${item.number}</span>
+                      <p class="text-xs sm:text-sm font-bold leading-snug">${item.title}</p>
+                    </div>
+                    <span class="shrink-0 mt-0.5 text-sm" title="${done ? 'Sudah selesai dipelajari' : 'Belum selesai'}">
+                      ${done ? '✅' : '⭕'}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </aside>
+
+            <!-- Konten Detail Bab -->
+            <article class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-6">
+              <div class="border-b border-slate-200 pb-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div>
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-2">
+                    ${topic.number} • ${gradeData.title}
+                  </span>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${topic.title}</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">${topic.summary}</p>
+                </div>
+                <button onclick="toggleTopicComplete('${topic.id}')" class="shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2 border ${isCompleted ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-slate-50 hover:bg-emerald-50 text-slate-800 border-slate-300'}">
+                  <span>${isCompleted ? '✅' : '☑️'}</span>
+                  <span>${isCompleted ? 'Selesai Dipelajari' : 'Tandai Selesai Belajar'}</span>
+                </button>
+              </div>
+
+              <!-- Sub-sub Bagian Materi -->
+              <div class="space-y-6 text-sm sm:text-[15px] leading-relaxed text-slate-800">
+                ${topic.sections.map(sec => `
+                  <section class="space-y-2">
+                    <h4 class="text-base sm:text-lg font-bold text-slate-900 border-l-4 border-emerald-500 pl-3">
+                      ${sec.heading}
+                    </h4>
+                    <div class="pl-1">
+                      ${sec.body}
+                    </div>
+                  </section>
+                `).join("")}
+              </div>
+
+              <!-- Navigasi Bab Sebelumnya / Selanjutnya -->
+              <div class="pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                ${prevTopic ? `
+                  <button onclick="selectTopic('${gradeKey}', '${prevTopic.id}')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
+                    ← ${prevTopic.number}: ${prevTopic.title}
+                  </button>
+                ` : `<div></div>`}
+
+                ${nextTopic ? `
+                  <button onclick="selectTopic('${gradeKey}', '${nextTopic.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm transition ml-auto">
+                    ${nextTopic.number}: ${nextTopic.title} →
+                  </button>
+                ` : `
+                  <button onclick="navigateTo('kuis')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm transition ml-auto">
+                    Uji Pemahaman di Bank Soal →
+                  </button>
+                `}
+              </div>
+            </article>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 3. TAMPILAN CONTOH SOAL LITERASI HOTS & PEMBAHASAN INTERAKTIF
+     * ============================================================================
+     */
+    function toggleHotsExplanation(id) {
+      const el = document.getElementById(`exp-${id}`);
+      const btn = document.getElementById(`btn-${id}`);
+      if (!el || !btn) return;
+      const isHidden = el.classList.contains("hidden");
+      if (isHidden) {
+        el.classList.remove("hidden");
+        btn.innerHTML = "🔼 Sembunyikan Kunci & Pembahasan";
+      } else {
+        el.classList.add("hidden");
+        btn.innerHTML = "🔽 Lihat Kunci Jawaban & Pembahasan HOTS";
+      }
+    }
+
+    function renderHotsView() {
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-2">
+              Higher Order Thinking Skills (C4 – C6)
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Contoh Soal Literasi HOTS & Pembahasan Mendalam</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Baca stimulus wacana dan data ekonomi di bawah ini dengan cermat, coba analisis jawabannya secara mandiri, lalu buka pembahasannya untuk mencocokkan langkah penyelesaianmu.
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            ${HOTS_EXAMPLES.map((item, idx) => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">
+                    Studi Kasus #${idx + 1}
+                  </span>
+                  <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
+                    ${item.level}
+                  </span>
+                </div>
+
+                <h3 class="text-lg font-extrabold text-slate-900">${item.title}</h3>
+
+                <!-- Stimulus Bacaan / Data -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Stimulus Literasi Ekonomi</p>
+                  ${item.stimulus}
+                </div>
+
+                <!-- Pertanyaan Analisis -->
+                <div class="bg-amber-50/60 border-l-4 border-amber-500 p-4 rounded-r-xl">
+                  <p class="text-xs font-bold uppercase text-amber-800 mb-1">Pertanyaan Analisis:</p>
+                  <p class="text-sm sm:text-[15px] font-semibold text-slate-900">${item.question}</p>
+                </div>
+
+                <div>
+                  <button id="btn-${item.id}" onclick="toggleHotsExplanation('${item.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shadow-sm">
+                    🔽 Lihat Kunci Jawaban & Pembahasan HOTS
+                  </button>
+                </div>
+
+                <!-- Pembahasan Tersembunyi -->
+                <div id="exp-${item.id}" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 space-y-2 animate-fade-in">
+                  <div class="flex items-start gap-2 text-sm font-bold text-emerald-950">
+                    <span>🎯</span>
+                    <span>Jawaban Inti: ${item.answerKey}</span>
+                  </div>
+                  <hr class="border-emerald-200" />
+                  <div class="text-slate-800 leading-relaxed">
+                    ${item.explanation}
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 4. BANK SOAL & SISTEM EVALUASI OTOMATIS (ACAK SOAL & OPSI + ULANGI SALAH)
+     * ============================================================================
+     */
+    function setQuizScope(scope) {
+      appState.quizConfig.scope = scope;
+      renderCurrentView();
+    }
+
+    function setQuizCount(count) {
+      appState.quizConfig.count = count;
+      renderCurrentView();
+    }
+
+    function prepareShuffledQuestions(rawQuestions) {
+      // Acak urutan soal dengan Fisher-Yates
+      const shuffledQuestions = shuffleArray(rawQuestions);
+
+      // Untuk setiap soal, acak juga urutan opsi jawabannya sambil melacak jawaban benar
+      return shuffledQuestions.map(q => {
+        const mappedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        const shuffledOptions = shuffleArray(mappedOptions);
+        const newCorrectIndex = shuffledOptions.findIndex(opt => opt.isCorrect);
+
+        return {
+          id: q.id,
+          grade: q.grade,
+          topic: q.topic,
+          question: q.question,
+          options: shuffledOptions.map(o => o.text),
+          correctIndex: newCorrectIndex,
+          explanation: q.explanation
+        };
+      });
+    }
+
+    function startQuizSession() {
+      const { scope, count } = appState.quizConfig;
+      let pool = [];
+
+      if (scope === "all") {
+        pool = [...QUESTION_BANK];
+      } else {
+        pool = QUESTION_BANK.filter(q => q.grade === scope);
+      }
+
+      const actualCount = Math.min(count, pool.length);
+      const prepared = prepareShuffledQuestions(pool).slice(0, actualCount);
+
+      appState.activeQuiz = {
+        questions: prepared,
+        currentIndex: 0,
+        userAnswers: {},
+        scopeLabel: scope === "all" ? "Semua Kelas (10, 11, 12)" : `Khusus Kelas ${scope}`
+      };
+      appState.quizMode = "active";
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startWrongRetryQuiz() {
+      const wrongIds = userProgress.wrongQuestionIds;
+      const wrongPool = QUESTION_BANK.filter(q => wrongIds.includes(q.id));
+
+      if (wrongPool.length === 0) {
+        showToast("Tidak ada soal salah yang tersimpan!", "warning");
+        return;
+      }
+
+      const prepared = prepareShuffledQuestions(wrongPool);
+      appState.currentTab = "kuis";
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        if (btn.dataset.nav === "kuis") {
+          btn.classList.add("nav-pill-active");
+          btn.classList.remove("text-slate-600", "hover:bg-slate-100");
+        } else {
+          btn.classList.remove("nav-pill-active");
+          btn.classList.add("text-slate-600", "hover:bg-slate-100");
+        }
+      });
+
+      appState.activeQuiz = {
+        questions: prepared,
+        currentIndex: 0,
+        userAnswers: {},
+        scopeLabel: `Latihan Ulang Soal Salah (${prepared.length} Soal)`
+      };
+      appState.quizMode = "active";
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Memulai latihan ulang ${prepared.length} soal yang sebelumnya salah.`, "success");
+    }
+
+    function selectQuizAnswer(optionIndex) {
+      const idx = appState.activeQuiz.currentIndex;
+      appState.activeQuiz.userAnswers[idx] = optionIndex;
+      renderCurrentView();
+    }
+
+    function goToQuizQuestion(index) {
+      if (index >= 0 && index < appState.activeQuiz.questions.length) {
+        appState.activeQuiz.currentIndex = index;
+        renderCurrentView();
+      }
+    }
+
+    function confirmFinishQuiz() {
+      const total = appState.activeQuiz.questions.length;
+      const answeredCount = Object.keys(appState.activeQuiz.userAnswers).length;
+      const unanswered = total - answeredCount;
+
+      const msg = unanswered > 0
+        ? `Masih ada ${unanswered} dari ${total} soal yang belum dijawab. Apakah Anda yakin ingin menyelesaikan evaluasi sekarang?`
+        : `Semua ${total} soal telah dijawab. Selesaikan evaluasi dan lihat nilai beserta pembahasannya?`;
+
+      openConfirmModal("Selesaikan Evaluasi?", msg, () => {
+        gradeAndFinishQuiz();
+      });
+    }
+
+    function gradeAndFinishQuiz() {
+      const { questions, userAnswers, scopeLabel } = appState.activeQuiz;
+      let correct = 0;
+      const wrongIdsInSession = [];
+      const correctIdsInSession = [];
+
+      const details = questions.map((q, idx) => {
+        const chosen = userAnswers[idx] !== undefined ? userAnswers[idx] : null;
+        const isCorrect = chosen === q.correctIndex;
+        if (isCorrect) {
+          correct++;
+          correctIdsInSession.push(q.id);
+        } else {
+          wrongIdsInSession.push(q.id);
+        }
+        return {
+          ...q,
+          userChoice: chosen,
+          isCorrect
+        };
+      });
+
+      const total = questions.length;
+      const score = Math.round((correct / total) * 100);
+
+      // Perbarui daftar soal salah di localStorage
+      const updatedWrongSet = new Set(userProgress.wrongQuestionIds);
+      correctIdsInSession.forEach(id => updatedWrongSet.delete(id));
+      wrongIdsInSession.forEach(id => updatedWrongSet.add(id));
+      userProgress.wrongQuestionIds = Array.from(updatedWrongSet);
+
+      // Simpan riwayat skor
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      userProgress.quizHistory.push({
+        date: dateStr,
+        scopeLabel,
+        total,
+        correct,
+        score
+      });
+
+      saveProgress(userProgress);
+
+      appState.lastQuizResult = {
+        scopeLabel,
+        total,
+        correct,
+        wrong: total - correct,
+        score,
+        details
+      };
+      appState.quizMode = "result";
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Evaluasi selesai! Nilai kamu: ${score}`, "success");
+    }
+
+    function backToQuizSetup() {
+      appState.quizMode = "setup";
+      renderCurrentView();
+    }
+
+    function renderQuizView() {
+      if (appState.quizMode === "active") {
+        return renderActiveQuiz();
+      }
+      if (appState.quizMode === "result" && appState.lastQuizResult) {
+        return renderQuizResult();
+      }
+      return renderQuizSetup();
+    }
+
+    function renderQuizSetup() {
+      const { scope, count } = appState.quizConfig;
+      const wrongCount = userProgress.wrongQuestionIds.length;
+      const availableInScope = scope === "all"
+        ? QUESTION_BANK.length
+        : QUESTION_BANK.filter(q => q.grade === scope).length;
+
+      return `
+        <div class="max-w-4xl mx-auto space-y-6 animate-fade-in">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold mb-2">
+                Sistem Evaluasi Mandiri
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Bank Soal & Simulasi Ujian Ekonomi</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Tersedia <strong>${QUESTION_BANK.length} butir soal</strong> terkalibrasi (Kelas 10, 11, dan 12). Urutan soal dan posisi pilihan jawaban (A–E) otomatis diacak di setiap sesi.
+              </p>
+            </div>
+
+            <!-- Pilihan Cakupan Materi -->
+            <div class="space-y-2.5">
+              <label class="block text-sm font-bold text-slate-800">1. Pilih Cakupan Materi Soal:</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                ${[
+                  { id: "all", label: "Semua Kelas", sub: `${QUESTION_BANK.length} Soal` },
+                  { id: "10", label: "Kelas 10", sub: "12 Soal" },
+                  { id: "11", label: "Kelas 11", sub: "12 Soal" },
+                  { id: "12", label: "Kelas 12", sub: "12 Soal" }
+                ].map(opt => `
+                  <button onclick="setQuizScope('${opt.id}')" class="p-3.5 rounded-xl border text-left transition ${scope === opt.id ? 'bg-emerald-50 border-emerald-600 ring-2 ring-emerald-500/20' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+                    <p class="text-sm font-bold ${scope === opt.id ? 'text-emerald-900' : 'text-slate-800'}">${opt.label}</p>
+                    <p class="text-xs ${scope === opt.id ? 'text-emerald-700' : 'text-slate-500'}">${opt.sub}</p>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Pilihan Jumlah Soal (10, 20, 30) -->
+            <div class="space-y-2.5">
+              <label class="block text-sm font-bold text-slate-800">2. Pilih Jumlah Soal Evaluasi:</label>
+              <div class="grid grid-cols-3 gap-3">
+                ${[10, 20, 30].map(num => `
+                  <button onclick="setQuizCount(${num})" class="p-4 rounded-xl border text-center transition ${count === num ? 'bg-slate-900 text-white border-slate-900 shadow-md' : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-50'}">
+                    <span class="block text-xl sm:text-2xl font-extrabold">${num}</span>
+                    <span class="text-xs ${count === num ? 'text-emerald-300' : 'text-slate-500'}">Butir Soal</span>
+                  </button>
+                `).join("")}
+              </div>
+              ${count > availableInScope ? `
+                <p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2">
+                  ℹ️ Stok soal khusus Kelas ${scope} berjumlah <strong>${availableInScope} soal</strong>. Sistem akan menampilkan seluruh ${availableInScope} soal secara acak. Pilih <strong>Semua Kelas</strong> untuk paket lengkap 20 atau 30 soal.
+                </p>
+              ` : ""}
+            </div>
+
+            <!-- Tombol Mulai -->
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <button onclick="startQuizSession()" class="flex-1 py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base transition shadow-lg shadow-emerald-600/20">
+                🚀 Mulai Kerjakan Soal Sekarang
+              </button>
+              ${wrongCount > 0 ? `
+                <button onclick="startWrongRetryQuiz()" class="py-3.5 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                  <span>🔁</span> Ulangi ${wrongCount} Soal Salah
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActiveQuiz() {
+      const { questions, currentIndex, userAnswers, scopeLabel } = appState.activeQuiz;
+      const q = questions[currentIndex];
+      const total = questions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const letters = ["A", "B", "C", "D", "E"];
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <!-- Bar Status Kuis -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">${scopeLabel}</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Soal Nomor ${currentIndex + 1} dari ${total}</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs sm:text-sm font-semibold text-slate-600">
+                Terjawab: <strong class="text-emerald-700">${answeredCount}/${total}</strong>
+              </span>
+              <button onclick="confirmFinishQuiz()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
+                Selesai & Nilai ✓
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Kartu Soal & Pilihan Jawaban -->
+            <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-6">
+              <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">Kelas ${q.grade}</span>
+                <span>•</span>
+                <span>${q.topic}</span>
+              </div>
+
+              <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+                ${q.question}
+              </p>
+
+              <!-- Opsi Jawaban A-E -->
+              <div class="space-y-3">
+                ${q.options.map((optText, optIdx) => {
+                  const isSelected = userAnswers[currentIndex] === optIdx;
+                  return `
+                    <button onclick="selectQuizAnswer(${optIdx})" class="w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 ${isSelected ? 'bg-emerald-50 border-emerald-600 ring-2 ring-emerald-500/20' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+                      <span class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center font-extrabold text-sm ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                        ${letters[optIdx]}
+                      </span>
+                      <span class="text-sm sm:text-[15px] pt-1 leading-snug ${isSelected ? 'font-semibold text-emerald-950' : 'text-slate-700'}">
+                        ${optText}
+                      </span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+
+              <!-- Tombol Sebelumnya / Selanjutnya -->
+              <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                <button onclick="goToQuizQuestion(${currentIndex - 1})" ${currentIndex === 0 ? "disabled" : ""} class="px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition ${currentIndex === 0 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-slate-100 hover:bg-slate-200 text-slate-800'}">
+                  ← Sebelumnya
+                </button>
+
+                ${currentIndex < total - 1 ? `
+                  <button onclick="goToQuizQuestion(${currentIndex + 1})" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
+                    Selanjutnya →
+                  </button>
+                ` : `
+                  <button onclick="confirmFinishQuiz()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow">
+                    Selesaikan & Lihat Nilai ✓
+                  </button>
+                `}
+              </div>
+            </div>
+
+            <!-- Panel Navigasi Nomor Soal -->
+            <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-slate-900">Navigasi Nomor Soal</h3>
+                <span class="text-xs text-slate-500">${answeredCount}/${total}</span>
+              </div>
+              <div class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2">
+                ${questions.map((_, i) => {
+                  const answered = userAnswers[i] !== undefined;
+                  const isCurrent = i === currentIndex;
+                  let btnClass = "bg-slate-100 text-slate-700 border-slate-200";
+                  if (answered) btnClass = "bg-emerald-600 text-white border-emerald-600";
+                  if (isCurrent) btnClass += " ring-2 ring-amber-400 ring-offset-1";
+                  return `
+                    <button onclick="goToQuizQuestion(${i})" class="h-10 rounded-xl border font-bold text-xs transition ${btnClass}">
+                      ${i + 1}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              <div class="flex items-center gap-4 text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Sudah dijawab</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Belum dijawab</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuizResult() {
+      const res = appState.lastQuizResult;
+      const letters = ["A", "B", "C", "D", "E"];
+      const predicate = res.score >= 90
+        ? { label: "Sangat Memuaskan (A)", color: "text-emerald-700 bg-emerald-50 border-emerald-200" }
+        : res.score >= 75
+        ? { label: "Baik / Tuntas (B)", color: "text-blue-700 bg-blue-50 border-blue-200" }
+        : res.score >= 60
+        ? { label: "Cukup — Perlu Latihan Lagi (C)", color: "text-amber-800 bg-amber-50 border-amber-200" }
+        : { label: "Perlu Pendalaman Materi (D)", color: "text-rose-700 bg-rose-50 border-rose-200" };
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <!-- Kartu Hasil Skor -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-4 flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-900 text-white text-center">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Nilai Akhir Evaluasi</span>
+                <span class="text-5xl sm:text-6xl font-extrabold text-amber-300 my-2">${res.score}</span>
+                <span class="text-xs text-slate-300">Skala Maksimal 100</span>
+              </div>
+
+              <div class="md:col-span-8 space-y-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full border text-xs font-extrabold ${predicate.color}">${predicate.label}</span>
+                  <span class="text-xs text-slate-500">• ${res.scopeLabel}</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 text-center">
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="text-xs text-slate-500">Total Soal</p>
+                    <p class="text-lg font-extrabold text-slate-900">${res.total}</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <p class="text-xs text-emerald-700">Jawaban Benar</p>
+                    <p class="text-lg font-extrabold text-emerald-800">${res.correct}</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                    <p class="text-xs text-rose-700">Jawaban Salah</p>
+                    <p class="text-lg font-extrabold text-rose-800">${res.wrong}</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 pt-1">
+                  ${res.wrong > 0 ? `
+                    <button onclick="startWrongRetryQuiz()" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow">
+                      🔁 Ulangi Soal yang Salah (${userProgress.wrongQuestionIds.length} Soal)
+                    </button>
+                  ` : ""}
+                  <button onclick="startQuizSession()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
+                    🔄 Latihan Paket Baru (Acak Ulang)
+                  </button>
+                  <button onclick="backToQuizSetup()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
+                    ⚙️ Pengaturan Bank Soal
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pembahasan Lengkap Setiap Nomor -->
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Pembahasan Lengkap Evaluasi</h3>
+            ${res.details.map((item, idx) => `
+              <div class="bg-white rounded-2xl border ${item.isCorrect ? 'border-emerald-200' : 'border-rose-200'} p-5 sm:p-6 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${item.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                      No. ${idx + 1} • ${item.isCorrect ? 'BENAR ✅' : 'SALAH ❌'}
+                    </span>
+                    <span class="text-xs font-semibold text-slate-500">Kelas ${item.grade} • ${item.topic}</span>
+                  </div>
+                </div>
+
+                <p class="text-sm sm:text-base font-semibold text-slate-900">${item.question}</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                  <div class="p-3 rounded-xl border ${item.isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+                    <span class="font-bold block mb-0.5">Jawaban Kamu:</span>
+                    <span>${item.userChoice !== null ? `${letters[item.userChoice]}. ${item.options[item.userChoice]}` : "Tidak dijawab"}</span>
+                  </div>
+                  <div class="p-3 rounded-xl border bg-emerald-50/70 border-emerald-200 text-emerald-950">
+                    <span class="font-bold block mb-0.5">Kunci Jawaban Benar:</span>
+                    <span>${letters[item.correctIndex]}. ${item.options[item.correctIndex]}</span>
+                  </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <strong class="text-slate-900">Pembahasan:</strong> ${item.explanation}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+     * ============================================================================
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      updateHeaderProgress();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
